@@ -154,7 +154,7 @@
       "colour": "#a855f7",
       "tagline": "More homes, more commands, more fun.",
       "perks": [
-        "Everything in VIP",
+        "Everything in VIP+",
         "5 extra /home slots",
         "Access to /workbench and /enderchest",
         "Priority queue when the server is full",
@@ -169,11 +169,11 @@
       "colour": "blue",
       "tagline": "Stand out everywhere you go.",
       "perks": [
-        "Everything in VIP+",
-        "Exclusive MVP chat prefix",
+        "Everything in ULTRA",
+        "Exclusive ULTRA chat prefix",
         "Custom join message",
         "Extra claim blocks",
-        "MVP role in Discord"
+        "ULTRA role in Discord"
       ],
       "featured": true,
       "badge": "Best value"
@@ -184,7 +184,7 @@
       "colour": "red",
       "tagline": "The full package for serious players.",
       "perks": [
-        "Everything in MVP",
+        "Everything in AURA",
         "Unlimited /home slots",
         "Cosmetic pet and particle trail",
         "Early access to new features",
