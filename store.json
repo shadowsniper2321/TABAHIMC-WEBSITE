@@ -150,7 +150,7 @@
     },
     {
       "name": "VIP+",
-      "price": { "INR": 749, "USD": 7.99 },
+      "price": { "INR": 150, "USD": 1.61 },
       "colour": "#a855f7",
       "tagline": "More homes, more commands, more fun.",
       "perks": [
