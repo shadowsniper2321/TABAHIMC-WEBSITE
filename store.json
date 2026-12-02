@@ -192,6 +192,17 @@
       ],
       "featured": false,
       "badge": "Ultimate"
-    }
-  ]
-}
+      {
+      "name": "ELITE ",
+      "price": { "INR":  800 , "USD": 8.61 },
+      "colour": "yellow",
+      "tagline": "The full package for serious players.",
+      "perks": [
+        "Everything in AURA",
+        "Unlimited /home slots",
+        "Cosmetic pet and particle trail",
+        "Early access to new features",
+        "Private support channel in Discord"
+      ],
+      "featured": false,
+      "badge": "Ultimate"
