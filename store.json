@@ -179,8 +179,8 @@
       "badge": "Best value"
     },
     {
-      "name": "ULTRA",
-      "price": { "INR":  300, "USD": 3.23 },
+      "name": "AURA ",
+      "price": { "INR":  500 , "USD": 5.38 },
       "colour": "red",
       "tagline": "The full package for serious players.",
       "perks": [
