@@ -179,8 +179,8 @@
       "badge": "Best value"
     },
     {
-      "name": "GOD",
-      "price": { "INR": 1799, "USD": 19.99 },
+      "name": "ULTRA",
+      "price": { "INR":  300, "USD": 3.23 },
       "colour": "red",
       "tagline": "The full package for serious players.",
       "perks": [
