@@ -164,8 +164,8 @@
       "badge": ""
     },
     {
-      "name": "MVP",
-      "price": { "INR": 899, "USD": 9.99 },
+      "name": "ULTRA",
+      "price": { "INR": 300, "USD": 3.23 },
       "colour": "blue",
       "tagline": "Stand out everywhere you go.",
       "perks": [
