@@ -1,78 +1,285 @@
+
 {
-  "store": {
-    "name": "TABAHI MC",
-    "title": "RANK STORE",
-    "description": "Upgrade your gameplay with exclusive TABAHI MC ranks!",
-    "currency": {
-      "default": "INR",
-      "supported": ["INR", "USD"],
-      "symbols": {
-        "INR": "₹",
-        "USD": "$"
+  "_help": "TABAHI MC complete store configuration. Add ranks inside the categories or ranks array.",
+  "currency": {
+    "default": "INR",
+    "base": "INR",
+    "options": {
+      "INR": {
+        "label": "INR",
+        "symbol": "₹",
+        "decimals": 0,
+        "rate": 1
+      },
+      "USD": {
+        "label": "USD",
+        "symbol": "$",
+        "decimals": 2,
+        "rate": 0.012
       }
+    }
+  },
+  "scroll": {
+    "enabled": true,
+    "colourShift": true,
+    "reveal": true
+  },
+  "redirect": {
+    "defaultOrderLink": "https://discord.gg/Tabahismp"
+  },
+  "pages": {
+    "ranks": {
+      "navLabel": "Ranks",
+      "colour": "",
+      "title": "TABAHI MC RANKS",
+      "subtitle": "Upgrade your gameplay with exclusive TABAHI MC ranks!",
+      "boardTitle": "Available Ranks",
+      "boardText": "Choose your favourite rank and unlock exclusive benefits.",
+      "note": "Create a support ticket on Discord to purchase your rank.",
+      "buttonText": "CREATE TICKET TO BUY",
+      "orderLink": "https://discord.gg/Tabahismp"
     },
-    "theme": {
-      "mode": "random",
-      "randomColors": true,
-      "animated": true,
-      "gradient": true,
-      "colors": [
-        "#FF1744",
-        "#9C27B0",
-        "#2979FF",
-        "#00C853",
-        "#FF9100",
-        "#00BCD4",
-        "#E91E63",
-        "#FFD600"
+    "coins": {
+      "navLabel": "Coins",
+      "colour": "gold",
+      "title": "Coins",
+      "subtitle": "Purchase coins for your adventures.",
+      "boardTitle": "Coin Packs",
+      "boardText": "Choose your coin package.",
+      "note": "",
+      "buttonText": "Buy Coins",
+      "cards": [
+        {
+          "name": "1,000 Coins",
+          "amount": "1K",
+          "image": "assets/coin.png",
+          "price": {
+            "INR": 99,
+            "USD": 0.99
+          },
+          "colour": "gold",
+          "tagline": "Starter coin package.",
+          "perks": ["1,000 Coins"],
+          "featured": false,
+          "badge": ""
+        },
+        {
+          "name": "5,000 Coins",
+          "amount": "5K",
+          "image": "assets/coin.png",
+          "price": {
+            "INR": 399,
+            "USD": 4.99
+          },
+          "colour": "#eab308",
+          "tagline": "Popular coin package.",
+          "perks": ["5,000 Coins", "500 Bonus Coins"],
+          "featured": true,
+          "badge": "Popular"
+        },
+        {
+          "name": "12,000 Coins",
+          "amount": "12K",
+          "image": "assets/coin.png",
+          "price": {
+            "INR": 799,
+            "USD": 9.99
+          },
+          "colour": "orange",
+          "tagline": "Best value package.",
+          "perks": ["12,000 Coins", "2,000 Bonus Coins"],
+          "featured": false,
+          "badge": "Best Value"
+        }
       ]
     },
-    "purchase": {
-      "buttonText": "CREATE TICKET TO BUY",
-      "method": "discord_ticket",
-      "discordUrl": "https://discord.gg/Tabahismp",
-      "announcement": "@everyone"
+    "keys": {
+      "navLabel": "Keys",
+      "colour": "purple",
+      "title": "Crate Keys",
+      "subtitle": "Get keys and unlock exclusive crate rewards.",
+      "boardTitle": "Key Packages",
+      "boardText": "Choose your crate key package.",
+      "note": "",
+      "buttonText": "Buy Keys",
+      "cards": [
+        {
+          "name": "3 Crate Keys",
+          "amount": "x3",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 149,
+            "USD": 1.99
+          },
+          "colour": "purple",
+          "tagline": "Starter key package.",
+          "perks": ["3 Crate Keys"],
+          "featured": false,
+          "badge": ""
+        },
+        {
+          "name": "10 Crate Keys",
+          "amount": "x10",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 399,
+            "USD": 4.99
+          },
+          "colour": "#a855f7",
+          "tagline": "Popular key package.",
+          "perks": ["10 Crate Keys", "1 Bonus Key"],
+          "featured": true,
+          "badge": "Popular"
+        },
+        {
+          "name": "25 Crate Keys",
+          "amount": "x25",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 899,
+            "USD": 11.99
+          },
+          "colour": "magenta",
+          "tagline": "Collector key package.",
+          "perks": ["25 Crate Keys", "5 Legendary Keys"],
+          "featured": false,
+          "badge": "Collector"
+        }
+      ]
+    }
+  },
+  "ranks": [
+    {
+      "name": "VIP",
+      "price": {
+        "INR": 80,
+        "USD": 0.99
+      },
+      "colour": "#00E676",
+      "tagline": "Start your TABAHI MC journey.",
+      "perks": ["VIP Chat Prefix", "2 Extra Homes", "VIP Discord Role"],
+      "featured": false,
+      "badge": "",
+      "category": "NORMAL RANKS"
     },
-    "categories": [
-      {
-        "id": "normal-ranks",
-        "name": "NORMAL RANKS",
-        "description": "Unlock exclusive perks and benefits.",
-        "ranks": [
-          {
-            "id": "vip",
-            "name": "VIP",
-            "price": {
-              "INR": 80,
-              "USD": 0.99
-            },
-            "color": "#00E676"
-          },
-          {
-            "id": "vip-plus",
-            "name": "VIP+",
-            "price": {
-              "INR": 150,
-              "USD": 1.99
-            },
-            "color": "#00BCD4"
-          },
-          {
-            "id": "ultra",
-            "name": "ULTRA",
-            "price": {
-              "INR": 300,
-              "USD": 3.99
-            },
-            "color": "#2979FF"
-          },
-          {
-            "id": "aura",
-            "name": "AURA",
-            "price": {
-              "INR": 500,
-              "USD": 5.99
-            },
-            "color": "#9C27B0"
-          }
-       
+    {
+      "name": "VIP+",
+      "price": {
+        "INR": 150,
+        "USD": 1.99
+      },
+      "colour": "#00BCD4",
+      "tagline": "More benefits and exclusive features.",
+      "perks": ["Everything in VIP", "5 Extra Homes", "VIP+ Chat Prefix"],
+      "featured": false,
+      "badge": "",
+      "category": "NORMAL RANKS"
+    },
+    {
+      "name": "ULTRA",
+      "price": {
+        "INR": 300,
+        "USD": 3.99
+      },
+      "colour": "#2979FF",
+      "tagline": "Unlock more exclusive privileges.",
+      "perks": ["Everything in VIP+", "ULTRA Prefix", "Exclusive Commands"],
+      "featured": false,
+      "badge": "",
+      "category": "NORMAL RANKS"
+    },
+    {
+      "name": "AURA",
+      "price": {
+        "INR": 500,
+        "USD": 5.99
+      },
+      "colour": "#9C27B0",
+      "tagline": "A premium TABAHI MC experience.",
+      "perks": ["Everything in ULTRA", "AURA Prefix", "Exclusive Cosmetics"],
+      "featured": true,
+      "badge": "POPULAR",
+      "category": "NORMAL RANKS"
+    },
+    {
+      "name": "ELITE",
+      "price": {
+        "INR": 800,
+        "USD": 9.99
+      },
+      "colour": "#FF9100",
+      "tagline": "For elite players.",
+      "perks": ["Everything in AURA", "ELITE Prefix", "Exclusive Perks"],
+      "featured": false,
+      "badge": "",
+      "category": "WITH OP RANKS"
+    },
+    {
+      "name": "GOD",
+      "price": {
+        "INR": 1099,
+        "USD": 13.99
+      },
+      "colour": "#FFD600",
+      "tagline": "Powerful exclusive rank.",
+      "perks": ["Everything in ELITE", "GOD Prefix", "Exclusive Benefits"],
+      "featured": false,
+      "badge": "",
+      "category": "WITH OP RANKS"
+    },
+    {
+      "name": "IMMORTAL",
+      "price": {
+        "INR": 1200,
+        "USD": 14.99
+      },
+      "colour": "#E91E63",
+      "tagline": "Become an immortal legend.",
+      "perks": ["Everything in GOD", "IMMORTAL Prefix", "Premium Benefits"],
+      "featured": false,
+      "badge": "",
+      "category": "WITH OP RANKS"
+    },
+    {
+      "name": "TABAHI",
+      "price": {
+        "INR": 1800,
+        "USD": 21.99
+      },
+      "colour": "#FF1744",
+      "tagline": "The ultimate TABAHI MC rank.",
+      "perks": ["Everything in IMMORTAL", "TABAHI Prefix", "Ultimate Exclusive Perks"],
+      "featured": true,
+      "badge": "ULTIMATE",
+      "special": true,
+      "icon": "⚔️",
+      "category": "WITH OP RANKS"
+    },
+    {
+      "name": "MVP",
+      "price": {
+        "INR": 899,
+        "USD": 9.99
+      },
+      "colour": "#2979FF",
+      "tagline": "Stand out everywhere.",
+      "perks": ["MVP Prefix", "Exclusive Cosmetics", "Extra Homes"],
+      "featured": false,
+      "badge": "",
+      "category": "EXTRA RANKS"
+    },
+    {
+      "name": "LEGEND",
+      "price": {
+        "INR": 1499,
+        "USD": 17.99
+      },
+      "colour": "#FF5722",
+      "tagline": "An exclusive legendary rank.",
+      "perks": ["LEGEND Prefix", "Exclusive Perks", "Priority Support"],
+      "featured": false,
+      "badge": "",
+      "category": "EXTRA RANKS"
+    }
+  ]
+}
