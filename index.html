@@ -1984,9 +1984,23 @@ async function updateStatus(cfg){
       $("playersBar").style.width=(r.max?Math.min(100,r.now/r.max*100):0)+"%";
       const names=(r.names||[]).filter(Boolean).slice(0,16);
       updatePlayerSection({now:r.now,max:r.max,note:"The server is online"});
-      if(cfg.useServerIcon!==false && /^data:image\//.test(r.icon||"")){
-        ["logo","heroLogo"].forEach(id=>{const i=$(id);i.src=r.icon;i.style.display="";i.classList.add("mc-icon")});
-        $("favicon").href=r.icon;
+      if(cfg.useServerIcon!==false && /^data:image\\//.test(r.icon||"")){
+        ["logo","heroLogo"].forEach(id=>{
+          const i=$(id);
+          i.onerror=()=>{
+            i.onerror=null;
+            if(cfg.logo){i.src=cfg.logo;i.style.display="";}
+            else i.style.display="none";
+            i.classList.remove("mc-icon");
+          };
+          i.onload=()=>{i.onerror=null;};
+          i.src=r.icon;
+          i.style.display="";
+          i.classList.add("mc-icon");
+        });
+        const iconProbe=new Image();
+        iconProbe.onload=()=>{$("favicon").href=r.icon;};
+        iconProbe.src=r.icon;
       }
       const mo=$("motd");
       if(cfg.showMotd!==false && r.motd){renderMotd(mo,r.motd);mo.hidden=false}else mo.hidden=true;
