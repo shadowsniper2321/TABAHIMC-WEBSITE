@@ -136,7 +136,7 @@
   "ranks": [
     {
       "name": "VIP",
-      "price": { "INR": 449, "USD": 4.99 },
+      "price": { "INR": 80, "USD": 0.86 },
       "colour": "gold",
       "tagline": "A perfect first step to support the server.",
       "perks": [
@@ -150,11 +150,11 @@
     },
     {
       "name": "VIP+",
-      "price": { "INR": 749, "USD": 7.99 },
+      "price": { "INR": 149, "USD": 1.60 },
       "colour": "#a855f7",
       "tagline": "More homes, more commands, more fun.",
       "perks": [
-        "Everything in VIP",
+        "Everything in VIP+",
         "5 extra /home slots",
         "Access to /workbench and /enderchest",
         "Priority queue when the server is full",
@@ -164,27 +164,27 @@
       "badge": ""
     },
     {
-      "name": "MVP",
-      "price": { "INR": 899, "USD": 9.99 },
+      "name": "ULTRA",
+      "price": { "INR": 299, "USD": 3.21 },
       "colour": "blue",
       "tagline": "Stand out everywhere you go.",
       "perks": [
-        "Everything in VIP+",
-        "Exclusive MVP chat prefix",
+        "Everything in ULTRA",
+        "Exclusive ULTRA chat prefix",
         "Custom join message",
         "Extra claim blocks",
-        "MVP role in Discord"
+        "ULTRA role in Discord"
       ],
       "featured": true,
       "badge": "Best value"
     },
     {
-      "name": "GOD",
-      "price": { "INR": 1799, "USD": 19.99 },
+      "name": "AURA",
+      "price": { "INR": 499, "USD": 5.36 },
       "colour": "red",
       "tagline": "The full package for serious players.",
       "perks": [
-        "Everything in MVP",
+        "Everything in AURA",
         "Unlimited /home slots",
         "Cosmetic pet and particle trail",
         "Early access to new features",
