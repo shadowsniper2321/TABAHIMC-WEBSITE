@@ -603,6 +603,24 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .anim .hero-text>*,.anim .stage,.anim .reveal{opacity:1;transform:none}
 }
+
+/* ---------- mobile performance safeguards ---------- */
+@media (max-width:820px){
+  body::before,body::after{filter:none!important;will-change:auto}
+  .light-layer::before,.light-layer::after{animation:none!important;filter:none!important}
+  .light-ray,.light-scale,.mote-container{display:none!important;animation:none!important}
+  .stage::before{filter:none!important;opacity:.22}
+  .glass,.top,.mini-copy,.status,.ipbox,.btn,.stat,.hero-live,
+  .chat-foot a,.player-total,.player-roster,.sticky-bar,
+  .currency-switch,.page-tabs a,.shop-card,.rank-detail,.checkout,
+  .chat-foot a,.rank-back{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .hero-logo,.status.online .dot::after,.features-live .dot{animation:none!important}
+  .shop-card{animation:none!important}
+}
+@media (hover:none),(pointer:coarse){
+  .custom-cursor{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1730,6 +1748,7 @@ function setupLightBackground(){
 
 /* ---------- liquid glass buttons ---------- */
 function setupGlassButtons(){
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   let current=null,queued=false,lastEvent=null;
   document.addEventListener("pointermove",event=>{
     lastEvent=event;
