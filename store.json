@@ -1,0 +1,129 @@
+
+{
+  "store": {
+    "name": "TABAHI MC",
+    "title": "RANK STORE",
+    "description": "Upgrade your gameplay with exclusive TABAHI MC ranks!",
+    "currency": {
+      "default": "INR",
+      "supported": ["INR", "USD"],
+      "symbols": {
+        "INR": "₹",
+        "USD": "$"
+      }
+    },
+    "theme": {
+      "mode": "random",
+      "randomColors": true,
+      "animated": true,
+      "gradient": true,
+      "colors": [
+        "#FF1744",
+        "#9C27B0",
+        "#2979FF",
+        "#00C853",
+        "#FF9100",
+        "#00BCD4",
+        "#E91E63",
+        "#FFD600"
+      ]
+    },
+    "purchase": {
+      "buttonText": "CREATE TICKET TO BUY",
+      "method": "discord_ticket",
+      "discordUrl": "https://discord.gg/Tabahismp",
+      "announcement": "@everyone"
+    },
+    "categories": [
+      {
+        "id": "normal-ranks",
+        "name": "NORMAL RANKS",
+        "description": "Unlock exclusive perks and benefits.",
+        "ranks": [
+          {
+            "id": "vip",
+            "name": "VIP",
+            "price": {
+              "INR": 80,
+              "USD": 0.99
+            },
+            "color": "#00E676"
+          },
+          {
+            "id": "vip-plus",
+            "name": "VIP+",
+            "price": {
+              "INR": 150,
+              "USD": 1.99
+            },
+            "color": "#00BCD4"
+          },
+          {
+            "id": "ultra",
+            "name": "ULTRA",
+            "price": {
+              "INR": 300,
+              "USD": 3.99
+            },
+            "color": "#2979FF"
+          },
+          {
+            "id": "aura",
+            "name": "AURA",
+            "price": {
+              "INR": 500,
+              "USD": 5.99
+            },
+            "color": "#9C27B0"
+          }
+        ]
+      },
+      {
+        "id": "op-ranks",
+        "name": "WITH OP RANKS",
+        "description": "Powerful exclusive ranks for elite players.",
+        "ranks": [
+          {
+            "id": "elite",
+            "name": "ELITE",
+            "price": {
+              "INR": 800,
+              "USD": 9.99
+            },
+            "color": "#FF9100"
+          },
+          {
+            "id": "god",
+            "name": "GOD",
+            "price": {
+              "INR": 1099,
+              "USD": 13.99
+            },
+            "color": "#FFD600"
+          },
+          {
+            "id": "immortal",
+            "name": "IMMORTAL",
+            "price": {
+              "INR": 1200,
+              "USD": 14.99
+            },
+            "color": "#E91E63"
+          },
+          {
+            "id": "tabahi",
+            "name": "TABAHI",
+            "price": {
+              "INR": 1800,
+              "USD": 21.99
+            },
+            "color": "#FF1744",
+            "special": true,
+            "icon": "⚔️",
+            "featured": true
+          }
+        ]
+      }
+    ]
+  }
+}
