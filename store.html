@@ -303,6 +303,13 @@ body.nav-floating main{padding-top:84px}
 .coin-img{width:100px;height:100px;object-fit:contain;image-rendering:pixelated;
   filter:drop-shadow(0 8px 16px rgba(0,0,0,.42))}
 .coin-disc{font:400 1.15rem var(--head);color:color-mix(in srgb,var(--c) 76%,#fff)}
+.coin-quantity-field{display:grid;gap:7px;width:100%;text-align:left;margin:10px 0 8px}
+.coin-quantity-field label{font:700 .76rem var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.coin-quantity-input{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--stroke-2);background:rgba(255,255,255,.055);color:var(--text);font:700 1rem var(--ui);text-align:center}
+.coin-quantity-input:focus{outline:2px solid color-mix(in srgb,var(--accent) 75%,#fff);outline-offset:2px}
+.coin-custom-total{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;margin:4px 0 16px;border-radius:13px;background:rgba(234,179,8,.09);border:1px solid rgba(234,179,8,.24)}
+.coin-custom-total span{font:600 .76rem var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.coin-custom-total b{font:400 1.25rem var(--head);color:#facc15}
 .shop-card--coin .shop-body{align-items:center;padding:0;width:100%;text-align:center}
 .shop-card--coin .shop-head{justify-content:center}
 .shop-card--coin .shop-tag{margin-bottom:12px}
@@ -928,21 +935,28 @@ function drawCheckout(){
   head.appendChild(info);
   body.appendChild(head);
 
-  /* quantity */
-  const qtyRow=el("div","checkout-row");
-  qtyRow.appendChild(el("span","label","Quantity"));
-  const qty=el("div","checkout-qty");
-  const minus=el("button",null,"−");
-  minus.type="button";
-  minus.disabled=CHECKOUT.qty<=1;
-  minus.addEventListener("click",()=>{ if(CHECKOUT.qty>1){ CHECKOUT.qty--; drawCheckout(); } });
-  const plus=el("button",null,"+");
-  plus.type="button";
-  plus.disabled=CHECKOUT.qty>=10;
-  plus.addEventListener("click",()=>{ if(CHECKOUT.qty<10){ CHECKOUT.qty++; drawCheckout(); } });
-  qty.append(minus,el("output",null,String(CHECKOUT.qty)),plus);
-  qtyRow.appendChild(qty);
-  body.appendChild(qtyRow);
+  /* fixed bundles use a stepper; custom coin orders show the exact entered amount */
+  if(item.customCoins){
+    const qtyRow=el("div","checkout-row");
+    qtyRow.appendChild(el("span","label","Coin quantity"));
+    qtyRow.appendChild(el("output",null,Number(item.coinQuantity||0).toLocaleString("en-IN")));
+    body.appendChild(qtyRow);
+  }else{
+    const qtyRow=el("div","checkout-row");
+    qtyRow.appendChild(el("span","label","Quantity"));
+    const qty=el("div","checkout-qty");
+    const minus=el("button",null,"−");
+    minus.type="button";
+    minus.disabled=CHECKOUT.qty<=1;
+    minus.addEventListener("click",()=>{ if(CHECKOUT.qty>1){ CHECKOUT.qty--; drawCheckout(); } });
+    const plus=el("button",null,"+");
+    plus.type="button";
+    plus.disabled=CHECKOUT.qty>=10;
+    plus.addEventListener("click",()=>{ if(CHECKOUT.qty<10){ CHECKOUT.qty++; drawCheckout(); } });
+    qty.append(minus,el("output",null,String(CHECKOUT.qty)),plus);
+    qtyRow.appendChild(qty);
+    body.appendChild(qtyRow);
+  }
 
   /* total */
   const unit=numericFor(item,code,cur);
@@ -981,7 +995,7 @@ function drawCheckout(){
 
   /* actions */
   const actions=el("div","checkout-actions");
-  const pay=el("button","btn shop-cta","Continue to payment");
+  const pay=el("button","btn shop-cta",item.customCoins?"Open Discord order ticket":"Continue to payment");
   pay.type="button";
   pay.addEventListener("click",()=>{
     const name=nameInput.value.trim();
@@ -999,7 +1013,7 @@ function drawCheckout(){
       return;
     }
     window.open(link,"_blank","noopener,noreferrer");
-    toast("Opening payment for "+name+" in a new tab");
+    toast(item.customCoins?"Opening Discord ticket for "+Number(item.coinQuantity||0).toLocaleString("en-IN")+" coins":"Opening payment for "+name+" in a new tab");
     closeCheckout();
   });
   const keep=el("button","btn ghost","Keep shopping");
@@ -1721,6 +1735,70 @@ function buildCoinCard(item,index,page,colour,items){
   head.appendChild(el("h3",null,item.name||"Coin pack"));
   body.appendChild(head);
   body.appendChild(el("p","shop-tag",item.tagline||item.description||""));
+
+  if(item.customAmount===true){
+    const field=el("div","coin-quantity-field");
+    const label=el("label",null,"Enter coin quantity");
+    const input=el("input","coin-quantity-input");
+    input.type="number";
+    input.min=String(Number(item.minimumCoins)||100);
+    input.max=String(Number(item.maximumCoins)||1000000);
+    input.step="1";
+    input.value=String(Number(item.minimumCoins)||100);
+    input.inputMode="numeric";
+    input.setAttribute("aria-label","Coin quantity");
+    field.append(label,input);
+    body.appendChild(field);
+
+    const total=el("div","coin-custom-total");
+    total.appendChild(el("span",null,"Estimated total"));
+    const totalValue=el("b",null,"—");
+    total.appendChild(totalValue);
+    body.appendChild(total);
+
+    const buy=el("button","btn shop-cta",item.buttonText||"Buy Coins");
+    buy.type="button";
+    body.appendChild(buy);
+
+    const unit=numericFor(item,CONTEXT.state.currency,CONTEXT.currencyCfg);
+    const opt=CONTEXT.currencyCfg.options[CONTEXT.state.currency]||{};
+    const minimum=Number(item.minimumCoins)||100;
+    const maximum=Number(item.maximumCoins)||1000000;
+    const rate=Number(item.pricePerCoinINR)||0.79;
+    const refresh=()=>{
+      const quantity=Number(input.value);
+      const valid=Number.isInteger(quantity)&&quantity>=minimum&&quantity<=maximum&&unit!==null;
+      buy.disabled=!valid;
+      buy.style.opacity=valid?"1":".5";
+      totalValue.textContent=valid?formatAmount(unit*quantity,opt):"Enter 100 or more";
+    };
+    input.addEventListener("input",refresh);
+    buy.addEventListener("click",event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      const quantity=Number(input.value);
+      if(!Number.isInteger(quantity)||quantity<minimum||quantity>maximum){
+        toast("Enter between "+minimum.toLocaleString("en-IN")+" and "+maximum.toLocaleString("en-IN")+" coins");
+        input.focus();
+        return;
+      }
+      const displayTotal=formatAmount(unit*quantity,opt);
+      const orderItem={
+        ...item,
+        name:quantity.toLocaleString("en-IN")+" Coins",
+        amount:quantity.toLocaleString("en-IN"),
+        price:{INR:Number((quantity*rate).toFixed(2))},
+        customCoins:true,
+        coinQuantity:quantity,
+        checkoutNote:"Order summary: "+quantity.toLocaleString("en-IN")+" coins for "+displayTotal+". This website opens a Discord order ticket; payment is handled manually by the server team."
+      };
+      openCheckout(orderItem,page);
+    });
+    refresh();
+    card.appendChild(body);
+    return card;
+  }
+
   body.appendChild(buildPrice(item,""));
   body.appendChild(buildPerks(item.perks));
   body.appendChild(buildBuy(item,page,null,{pageId:"coins",items,index}));
@@ -1731,7 +1809,7 @@ function buildCoinCard(item,index,page,colour,items){
   card.setAttribute("role","link");
   card.setAttribute("aria-label",(item.name||"Coin pack")+" - view details");
   card.addEventListener("click",event=>{
-    if(event.target.closest("a,button")) return;
+    if(event.target.closest("a,button,input,textarea")) return;
     openItemPage("coins",items,index);
   });
   card.addEventListener("keydown",event=>{
@@ -1740,7 +1818,6 @@ function buildCoinCard(item,index,page,colour,items){
   });
   return card;
 }
-
 function buildComingCard(page){
   const card=el("div","coming-card");
   card.dataset.page=page.id||"";
