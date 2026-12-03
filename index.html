@@ -1523,9 +1523,13 @@ function fill(cfg){
   if(cfg.favicon) $("favicon").href=cfg.favicon;
   ["logo","heroLogo"].forEach(id=>{
     const i=$(id);
-    /* no logo file configured: stay hidden until the live server icon arrives */
+    /* Keep the configured TABAHI brand image stable; resolve it from the site root
+       so it also works when the page is opened through a nested route. */
     if(!cfg.logo){ i.style.display="none"; return; }
-    i.src=cfg.logo; i.onerror=()=>i.style.display="none";
+    const logoPath=String(cfg.logo).trim();
+    i.onerror=()=>{ i.onerror=null; i.style.display="none"; };
+    i.src=/^(?:https?:|data:|\/)/i.test(logoPath)?logoPath:"/"+logoPath.replace(/^\.\//,"");
+    i.style.display="";
   });
   ["copyBtn","navCopy","stickyCopy"].forEach(id=>$(id).onclick=()=>copyIp(cfg));
 
@@ -1984,20 +1988,9 @@ async function updateStatus(cfg){
       $("playersBar").style.width=(r.max?Math.min(100,r.now/r.max*100):0)+"%";
       const names=(r.names||[]).filter(Boolean).slice(0,16);
       updatePlayerSection({now:r.now,max:r.max,note:"The server is online"});
+      /* The live Minecraft server icon must never replace the TABAHI brand logo.
+         It may still be used as the browser favicon when the image loads. */
       if(cfg.useServerIcon!==false && /^data:image\//.test(r.icon||"")){
-        ["logo","heroLogo"].forEach(id=>{
-          const i=$(id);
-          i.onerror=()=>{
-            i.onerror=null;
-            if(cfg.logo){i.src=cfg.logo;i.style.display="";}
-            else i.style.display="none";
-            i.classList.remove("mc-icon");
-          };
-          i.onload=()=>{i.onerror=null;};
-          i.src=r.icon;
-          i.style.display="";
-          i.classList.add("mc-icon");
-        });
         const iconProbe=new Image();
         iconProbe.onload=()=>{$("favicon").href=r.icon;};
         iconProbe.src=r.icon;
