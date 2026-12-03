@@ -960,7 +960,8 @@ function drawCheckout(){
 
   /* total */
   const unit=numericFor(item,code,cur);
-  const total=unit===null?null:unit*CHECKOUT.qty;
+  const checkoutQuantity=item.customCoins?Number(item.coinQuantity||0):CHECKOUT.qty;
+  const total=unit===null?null:unit*checkoutQuantity;
   const totalBox=el("div","checkout-total");
   totalBox.appendChild(el("span","label","Total"));
   totalBox.appendChild(el("b",null,total===null?priceFor(item,code,cur):formatAmount(total,opt)));
