@@ -1,4 +1,3 @@
-
 {
   "_help": "TABAHI MC complete store configuration. Add ranks inside the categories or ranks array.",
   "currency": {
@@ -37,7 +36,7 @@
       "boardText": "Choose your favourite rank and unlock exclusive benefits.",
       "note": "Create a support ticket on Discord to purchase your rank.",
       "buttonText": "CREATE TICKET TO BUY",
-      "orderLink": "https://discord.gg/Tabahismp"
+      "orderLink": "https://discord.com/channels/1566851838462926978/1567584473355124919"
     },
     "coins": {
       "navLabel": "Coins",
@@ -59,7 +58,9 @@
           },
           "colour": "gold",
           "tagline": "Starter coin package.",
-          "perks": ["1,000 Coins"],
+          "perks": [
+            "1,000 Coins"
+          ],
           "featured": false,
           "badge": ""
         },
@@ -73,7 +74,10 @@
           },
           "colour": "#eab308",
           "tagline": "Popular coin package.",
-          "perks": ["5,000 Coins", "500 Bonus Coins"],
+          "perks": [
+            "5,000 Coins",
+            "500 Bonus Coins"
+          ],
           "featured": true,
           "badge": "Popular"
         },
@@ -87,7 +91,10 @@
           },
           "colour": "orange",
           "tagline": "Best value package.",
-          "perks": ["12,000 Coins", "2,000 Bonus Coins"],
+          "perks": [
+            "12,000 Coins",
+            "2,000 Bonus Coins"
+          ],
           "featured": false,
           "badge": "Best Value"
         }
@@ -113,7 +120,9 @@
           },
           "colour": "purple",
           "tagline": "Starter key package.",
-          "perks": ["3 Crate Keys"],
+          "perks": [
+            "3 Crate Keys"
+          ],
           "featured": false,
           "badge": ""
         },
@@ -127,7 +136,10 @@
           },
           "colour": "#a855f7",
           "tagline": "Popular key package.",
-          "perks": ["10 Crate Keys", "1 Bonus Key"],
+          "perks": [
+            "10 Crate Keys",
+            "1 Bonus Key"
+          ],
           "featured": true,
           "badge": "Popular"
         },
@@ -141,7 +153,10 @@
           },
           "colour": "magenta",
           "tagline": "Collector key package.",
-          "perks": ["25 Crate Keys", "5 Legendary Keys"],
+          "perks": [
+            "25 Crate Keys",
+            "5 Legendary Keys"
+          ],
           "featured": false,
           "badge": "Collector"
         }
@@ -157,7 +172,11 @@
       },
       "colour": "#00E676",
       "tagline": "Start your TABAHI MC journey.",
-      "perks": ["VIP Chat Prefix", "2 Extra Homes", "VIP Discord Role"],
+      "perks": [
+        "VIP Chat Prefix",
+        "2 Extra Homes",
+        "VIP Discord Role"
+      ],
       "featured": false,
       "badge": "",
       "category": "NORMAL RANKS"
@@ -170,7 +189,11 @@
       },
       "colour": "#00BCD4",
       "tagline": "More benefits and exclusive features.",
-      "perks": ["Everything in VIP", "5 Extra Homes", "VIP+ Chat Prefix"],
+      "perks": [
+        "Everything in VIP",
+        "5 Extra Homes",
+        "VIP+ Chat Prefix"
+      ],
       "featured": false,
       "badge": "",
       "category": "NORMAL RANKS"
@@ -183,7 +206,11 @@
       },
       "colour": "#2979FF",
       "tagline": "Unlock more exclusive privileges.",
-      "perks": ["Everything in VIP+", "ULTRA Prefix", "Exclusive Commands"],
+      "perks": [
+        "Everything in VIP+",
+        "ULTRA Prefix",
+        "Exclusive Commands"
+      ],
       "featured": false,
       "badge": "",
       "category": "NORMAL RANKS"
@@ -196,7 +223,11 @@
       },
       "colour": "#9C27B0",
       "tagline": "A premium TABAHI MC experience.",
-      "perks": ["Everything in ULTRA", "AURA Prefix", "Exclusive Cosmetics"],
+      "perks": [
+        "Everything in ULTRA",
+        "AURA Prefix",
+        "Exclusive Cosmetics"
+      ],
       "featured": true,
       "badge": "POPULAR",
       "category": "NORMAL RANKS"
@@ -209,7 +240,11 @@
       },
       "colour": "#FF9100",
       "tagline": "For elite players.",
-      "perks": ["Everything in AURA", "ELITE Prefix", "Exclusive Perks"],
+      "perks": [
+        "Everything in AURA",
+        "ELITE Prefix",
+        "Exclusive Perks"
+      ],
       "featured": false,
       "badge": "",
       "category": "WITH OP RANKS"
@@ -222,7 +257,11 @@
       },
       "colour": "#FFD600",
       "tagline": "Powerful exclusive rank.",
-      "perks": ["Everything in ELITE", "GOD Prefix", "Exclusive Benefits"],
+      "perks": [
+        "Everything in ELITE",
+        "GOD Prefix",
+        "Exclusive Benefits"
+      ],
       "featured": false,
       "badge": "",
       "category": "WITH OP RANKS"
@@ -235,7 +274,11 @@
       },
       "colour": "#E91E63",
       "tagline": "Become an immortal legend.",
-      "perks": ["Everything in GOD", "IMMORTAL Prefix", "Premium Benefits"],
+      "perks": [
+        "Everything in GOD",
+        "IMMORTAL Prefix",
+        "Premium Benefits"
+      ],
       "featured": false,
       "badge": "",
       "category": "WITH OP RANKS"
@@ -248,7 +291,11 @@
       },
       "colour": "#FF1744",
       "tagline": "The ultimate TABAHI MC rank.",
-      "perks": ["Everything in IMMORTAL", "TABAHI Prefix", "Ultimate Exclusive Perks"],
+      "perks": [
+        "Everything in IMMORTAL",
+        "TABAHI Prefix",
+        "Ultimate Exclusive Perks"
+      ],
       "featured": true,
       "badge": "ULTIMATE",
       "special": true,
@@ -263,7 +310,11 @@
       },
       "colour": "#2979FF",
       "tagline": "Stand out everywhere.",
-      "perks": ["MVP Prefix", "Exclusive Cosmetics", "Extra Homes"],
+      "perks": [
+        "MVP Prefix",
+        "Exclusive Cosmetics",
+        "Extra Homes"
+      ],
       "featured": false,
       "badge": "",
       "category": "EXTRA RANKS"
@@ -276,7 +327,11 @@
       },
       "colour": "#FF5722",
       "tagline": "An exclusive legendary rank.",
-      "perks": ["LEGEND Prefix", "Exclusive Perks", "Priority Support"],
+      "perks": [
+        "LEGEND Prefix",
+        "Exclusive Perks",
+        "Priority Support"
+      ],
       "featured": false,
       "badge": "",
       "category": "EXTRA RANKS"
