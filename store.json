@@ -41,62 +41,34 @@
     "coins": {
       "navLabel": "Coins",
       "colour": "gold",
-      "title": "Coins",
-      "subtitle": "Purchase coins for your adventures.",
-      "boardTitle": "Coin Packs",
-      "boardText": "Choose your coin package.",
-      "note": "",
+      "title": "Buy Coins",
+      "subtitle": "Choose exactly how many TABAHI Coins you need. The total updates automatically.",
+      "boardTitle": "Custom Coin Amount",
+      "boardText": "Enter any whole-number quantity from 100 to 1,000,000 coins.",
+      "note": "100 coins = ₹79. Minimum order: 100 coins.",
       "buttonText": "Buy Coins",
       "cards": [
         {
-          "name": "1,000 Coins",
-          "amount": "1K",
+          "name": "Custom Coin Amount",
+          "amount": "COINS",
           "image": "assets/coin.png",
           "price": {
-            "INR": 99,
-            "USD": 0.99
+            "INR": 0.79
           },
+          "pricePerCoinINR": 0.79,
+          "minimumCoins": 100,
+          "maximumCoins": 1000000,
+          "customAmount": true,
           "colour": "gold",
-          "tagline": "Starter coin package.",
+          "tagline": "Choose your own coin quantity. 100 coins cost ₹79.",
           "perks": [
-            "1,000 Coins"
-          ],
-          "featured": false,
-          "badge": ""
-        },
-        {
-          "name": "5,000 Coins",
-          "amount": "5K",
-          "image": "assets/coin.png",
-          "price": {
-            "INR": 399,
-            "USD": 4.99
-          },
-          "colour": "#eab308",
-          "tagline": "Popular coin package.",
-          "perks": [
-            "5,000 Coins",
-            "500 Bonus Coins"
+            "Minimum 100 coins",
+            "₹0.79 per coin",
+            "Live price calculation"
           ],
           "featured": true,
-          "badge": "Popular"
-        },
-        {
-          "name": "12,000 Coins",
-          "amount": "12K",
-          "image": "assets/coin.png",
-          "price": {
-            "INR": 799,
-            "USD": 9.99
-          },
-          "colour": "orange",
-          "tagline": "Best value package.",
-          "perks": [
-            "12,000 Coins",
-            "2,000 Bonus Coins"
-          ],
-          "featured": false,
-          "badge": "Best Value"
+          "badge": "CUSTOM AMOUNT",
+          "buttonText": "Continue"
         }
       ]
     },
