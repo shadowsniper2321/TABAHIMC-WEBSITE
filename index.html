@@ -1984,7 +1984,7 @@ async function updateStatus(cfg){
       $("playersBar").style.width=(r.max?Math.min(100,r.now/r.max*100):0)+"%";
       const names=(r.names||[]).filter(Boolean).slice(0,16);
       updatePlayerSection({now:r.now,max:r.max,note:"The server is online"});
-      if(cfg.useServerIcon!==false && /^data:image\\//.test(r.icon||"")){
+      if(cfg.useServerIcon!==false && /^data:image\//.test(r.icon||"")){
         ["logo","heroLogo"].forEach(id=>{
           const i=$(id);
           i.onerror=()=>{
