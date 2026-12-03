@@ -2173,7 +2173,17 @@ function mapStore(site,store){
   /* ranks keep using storePage; every other page has its own block in store.json -> pages */
   ed.storePage={...ranksPage,currency:s.currency||{}};
   ed.storePages={ranks:{...ranksPage},coins:{...(pages.coins||{})},keys:{...(pages.keys||{})}};
-  ed.ranks=Array.isArray(s.ranks)?s.ranks:[];
+ ed.ranks = [
+  ...(Array.isArray(s.ranks) ? s.ranks : []),
+  ...(Array.isArray(s.store?.categories)
+    ? s.store.categories.flatMap(category =>
+        (category.ranks || []).map(rank => ({
+          ...rank,
+          category: category.name
+        }))
+      )
+    : [])
+];
   ed.scroll=s.scroll;
   ed.redirect=s.redirect;
   return ed;
