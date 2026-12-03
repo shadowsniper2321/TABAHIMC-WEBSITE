@@ -273,40 +273,6 @@
       "special": true,
       "icon": "⚔️",
       "category": "WITH OP RANKS"
-    },
-    {
-      "name": "MVP",
-      "price": {
-        "INR": 899,
-        "USD": 9.99
-      },
-      "colour": "#2979FF",
-      "tagline": "Stand out everywhere.",
-      "perks": [
-        "MVP Prefix",
-        "Exclusive Cosmetics",
-        "Extra Homes"
-      ],
-      "featured": false,
-      "badge": "",
-      "category": "EXTRA RANKS"
-    },
-    {
-      "name": "LEGEND",
-      "price": {
-        "INR": 1499,
-        "USD": 17.99
-      },
-      "colour": "#FF5722",
-      "tagline": "An exclusive legendary rank.",
-      "perks": [
-        "LEGEND Prefix",
-        "Exclusive Perks",
-        "Priority Support"
-      ],
-      "featured": false,
-      "badge": "",
-      "category": "EXTRA RANKS"
     }
   ]
 }
