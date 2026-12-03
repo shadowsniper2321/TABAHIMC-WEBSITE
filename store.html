@@ -613,10 +613,18 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // store.html - reads config.json (branding, colour), site.json (pages, menu) and store.json (everything on the store).
 // Store pages live at /store/ranks, /store/coins and /store/keys.
 const $ = id => document.getElementById(id);
+
+// Supabase browser configuration: the publishable key is intended for frontend use.
+const SUPABASE_URL = "https://fzogojgoksnqmkekvvby.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XCE4ANrmJ0a5qwyO590yjA_I_mPW6mT";
+let supabaseClient = null;
+let authSession = null;
+let pendingAfterAuth = null;
 
 const PALETTE = {
   red:{label:"Red",accent:"#ff3b3b",accent2:"#ff7a45"},
@@ -879,6 +887,7 @@ function wireCheckoutOnce(){
   document.addEventListener("keydown",event=>{ if(event.key==="Escape" && !$("checkout").hidden) closeCheckout(); });
 }
 function openCheckout(item,page){
+  if(!authSession?.user){ requireAuth(()=>openCheckout(item,page)); return; }
   wireCheckoutOnce();
   CHECKOUT.item=item||{};
   CHECKOUT.page=page||{};
@@ -1214,19 +1223,25 @@ function paintUser(){
   const chip=$("userBtn"), head=$("userHead"), label=$("userName");
   if(!chip||!head||!label) return;
   const name=rememberedName();
-  if(name){
-    label.textContent=name;
+  const email=authSession?.user?.email||"";
+  if(authSession?.user){
+    label.textContent=name||email||"Account";
     chip.classList.add("is-set");
-    head.hidden=false;
-    head.onerror=()=>{ head.hidden=true; };
-    head.src="https://mc-heads.net/avatar/"+encodeURIComponent(name)+"/64";
-    chip.setAttribute("aria-label","Signed in as "+name+" - change username");
+    if(name){
+      head.hidden=false;
+      head.onerror=()=>{ head.hidden=true; };
+      head.src="https://mc-heads.net/avatar/"+encodeURIComponent(name)+"/64";
+    }else{
+      head.hidden=true;
+      head.removeAttribute("src");
+    }
+    chip.setAttribute("aria-label","Signed in as "+email+" - account settings");
   }else{
     label.textContent="Sign in";
     chip.classList.remove("is-set");
     head.hidden=true;
     head.removeAttribute("src");
-    chip.setAttribute("aria-label","Set your Minecraft username");
+    chip.setAttribute("aria-label","Sign in or create an account");
   }
 }
 function fillNameInputs(name){
@@ -1251,44 +1266,107 @@ function closeUser(){
   $("userDialog").hidden=true;
   if($("checkout").hidden&&$("cart").hidden) document.body.style.overflow="";
 }
-function drawUserDialog(){
+function requireAuth(action){
+  if(authSession?.user){ action?.(); return true; }
+  pendingAfterAuth=typeof action==="function"?action:null;
+  openUserDialog();
+  return false;
+}
+function authField(body,id,labelText,type,placeholder,autocomplete){
+  const box=el("div","checkout-field");
+  const label=el("label",null,labelText);
+  label.htmlFor=id;
+  const input=document.createElement("input");
+  input.id=id; input.type=type; input.placeholder=placeholder||"";
+  input.autocomplete=autocomplete||"off";
+  if(type==="password") input.minLength=8;
+  box.append(label,input);
+  body.appendChild(box);
+  return input;
+}
+function drawUserDialog(mode){
   const body=$("userBody");
   if(!body) return;
   body.innerHTML="";
-  const box=el("div","checkout-field");
-  const label=el("label",null,"Minecraft username");
-  label.htmlFor="userNameInput";
-  const input=document.createElement("input");
-  input.id="userNameInput";
-  input.type="text";
-  input.maxLength=16;
-  input.autocomplete="off";
-  input.placeholder="Your in-game name";
-  input.value=rememberedName();
-  input.addEventListener("input",()=>input.classList.remove("invalid"));
-  input.addEventListener("keydown",event=>{ if(event.key==="Enter") saveUsername(input); });
-  box.append(label,input,el("small",null,"We fill this into your checkout and ticket details, and your skin head shows in the navbar."));
-  body.appendChild(box);
-
-  const actions=el("div","checkout-actions");
-  const save=el("button","btn","Save my username");
-  save.type="button";
-  save.addEventListener("click",()=>saveUsername(input));
-  actions.appendChild(save);
-  if(rememberedName()){
-    const remove=el("button","btn ghost","Remove saved name");
-    remove.type="button";
-    remove.addEventListener("click",()=>{
-      try{ localStorage.removeItem("storeUsername"); }catch(e){}
-      paintUser(); fillNameInputs("");
-      toast("Username removed");
-      closeUser();
+  if(authSession?.user){
+    const email=authSession.user.email||"Signed-in account";
+    body.appendChild(el("p",null,"Signed in as "+email));
+    const input=authField(body,"userNameInput","Minecraft username","text","Your in-game name","nickname");
+    input.maxLength=16; input.value=rememberedName();
+    const save=el("button","btn","Save Minecraft username");
+    save.type="button"; save.addEventListener("click",()=>saveUsername(input));
+    const signout=el("button","btn ghost","Sign out");
+    signout.type="button";
+    signout.addEventListener("click",async()=>{
+      const {error}=await supabaseClient.auth.signOut();
+      if(error){toast(error.message);return;}
+      authSession=null; paintUser(); drawUserDialog("signin"); toast("Signed out");
     });
-    actions.appendChild(remove);
+    const actions=el("div","checkout-actions");
+    actions.append(save,signout); body.appendChild(actions);
+    body.appendChild(el("p","checkout-note","Your Minecraft username is saved in this browser."));
+    return;
   }
-  body.appendChild(actions);
-  body.appendChild(el("p","checkout-note","Saved in this browser only - it is never sent anywhere."));
-  setTimeout(()=>input.focus(),60);
+  let currentMode=mode||"signin";
+  const tabs=el("div","checkout-actions");
+  const tabRow=el("div","checkout-actions");
+  tabRow.style.gridTemplateColumns="1fr 1fr";
+  const signInTab=el("button","btn"+(currentMode==="signin"?"":" ghost"),"Sign In");
+  signInTab.type="button"; signInTab.addEventListener("click",()=>drawUserDialog("signin"));
+  const signUpTab=el("button","btn"+(currentMode==="signup"?"":" ghost"),"Sign Up");
+  signUpTab.type="button"; signUpTab.addEventListener("click",()=>drawUserDialog("signup"));
+  tabRow.append(signInTab,signUpTab); body.appendChild(tabRow);
+
+  const email=authField(body,"authEmail","Email address","email","you@example.com","email");
+  const password=authField(body,"authPassword","Password","password","At least 8 characters",currentMode==="signup"?"new-password":"current-password");
+  let confirm=null;
+  if(currentMode==="signup") confirm=authField(body,"authConfirm","Confirm password","password","Enter password again","new-password");
+
+  const submit=el("button","btn",currentMode==="signup"?"Create account":"Sign In");
+  submit.type="button";
+  submit.addEventListener("click",async()=>{
+    const mail=String(email.value||"").trim();
+    const pass=String(password.value||"");
+    if(!mail||!pass){toast("Enter your email and password");return;}
+    if(currentMode==="signup"&&pass.length<8){toast("Use a password with at least 8 characters");return;}
+    if(currentMode==="signup"&&pass!==String(confirm.value||"")){toast("Passwords do not match");return;}
+    submit.disabled=true; submit.textContent="Please wait...";
+    try{
+      if(currentMode==="signup"){
+        const {data,error}=await supabaseClient.auth.signUp({
+          email:mail,password:pass,
+          options:{emailRedirectTo:location.origin+location.pathname}
+        });
+        if(error) throw error;
+        if(data.session){
+          authSession=data.session; paintUser(); closeUser(); toast("Account created successfully");
+          const action=pendingAfterAuth; pendingAfterAuth=null; if(action) action();
+        }else{
+          toast("Account created. Check your email to confirm, then sign in.");
+          drawUserDialog("signin");
+        }
+      }else{
+        const {data,error}=await supabaseClient.auth.signInWithPassword({email:mail,password:pass});
+        if(error) throw error;
+        authSession=data.session; paintUser(); closeUser(); toast("Welcome back!");
+        const action=pendingAfterAuth; pendingAfterAuth=null; if(action) action();
+      }
+    }catch(error){toast(error.message||"Authentication failed");}
+    finally{if(submit.isConnected){submit.disabled=false;submit.textContent=currentMode==="signup"?"Create account":"Sign In";}}
+  });
+  body.appendChild(submit);
+  if(currentMode==="signin"){
+    const forgot=el("button","btn ghost","Forgot password?");
+    forgot.type="button";
+    forgot.addEventListener("click",async()=>{
+      const mail=String(email.value||"").trim();
+      if(!mail){toast("Enter your email address first");return;}
+      const {error}=await supabaseClient.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});
+      toast(error?error.message:"Password reset email sent. Check your inbox.");
+    });
+    body.appendChild(forgot);
+  }
+  body.appendChild(el("p","checkout-note",currentMode==="signup"?"A confirmation email may be required before your first sign in.":"Sign in to continue to the TABAHI MC store."));
 }
 function saveUsername(input){
   const name=String(input.value||"").trim();
@@ -1299,10 +1377,24 @@ function saveUsername(input){
     return;
   }
   try{ localStorage.setItem("storeUsername",name); }catch(e){}
-  paintUser();
-  fillNameInputs(name);
-  toast("Welcome, "+name);
+  paintUser(); fillNameInputs(name);
+  toast("Minecraft username saved");
   closeUser();
+}
+async function initSupabaseAuth(){
+  if(!window.supabase?.createClient){
+    toast("Login service did not load. Refresh and try again.");
+    return;
+  }
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error) console.warn("Could not restore Supabase session:",error.message);
+  authSession=data?.session||null;
+  paintUser();
+  supabaseClient.auth.onAuthStateChange((_event,session)=>{
+    authSession=session||null;
+    paintUser();
+  });
 }
 
 /* ---------- cart screen ---------- */
@@ -1781,9 +1873,12 @@ function buildItemDetail(item,index,page,items,pageId){
   const actions=el("div","rank-detail-actions");
   if(page.kind==="ranks"){
     const link=orderLinkFor(item,page)||String(cfg.discordLink||"");
-    const buy=el("a","btn",item.buttonText||("Buy "+(item.name||"this rank")));
-    buy.href=link||"#";
-    if(link){ buy.target="_blank"; buy.rel="noopener noreferrer"; }
+    const buy=el("button","btn",item.buttonText||("Buy "+(item.name||"this rank")));
+    buy.type="button";
+    buy.addEventListener("click",()=>{
+      if(!link){toast("Store order link is not configured");return;}
+      requireAuth(()=>window.location.assign(link));
+    });
     actions.appendChild(buy);
   }else{
     const buy=el("button","btn",item.buttonText||page.orderButtonText||"Buy now");
@@ -2268,6 +2363,13 @@ window.addEventListener("popstate",()=>renderPage(pageFromLocation()));
   wireCartOnce();
   wireUserOnce();
   renderPage(pageFromLocation());
+  $("orderBtn").addEventListener("click",event=>{
+    event.preventDefault();
+    const destination=String($("orderBtn").getAttribute("href")||"").trim();
+    if(!destination) return;
+    requireAuth(()=>window.location.assign(destination));
+  });
+  await initSupabaseAuth();
 })();
 </script>
 </body>
