@@ -661,6 +661,50 @@ html{scroll-behavior:auto}
 }
 
 
+/* TABAHI continuous store-card motion — Browse all, Ranks, Coins and Keys */
+.shop-card{isolation:isolate;animation:cardIn .55s var(--ease) both,tabahiCardGlow 5.8s ease-in-out infinite}
+.shop-card::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-45%;
+  left:-85%;
+  width:48%;
+  height:190%;
+  pointer-events:none;
+  opacity:0;
+  transform:rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10) 42%,rgba(255,105,120,.20) 50%,rgba(255,255,255,.10) 58%,transparent);
+  animation:tabahiCardShine 8s ease-in-out infinite;
+}
+.shop-body,.shop-card>*{position:relative;z-index:2}
+@keyframes tabahiCardShine{
+  0%,58%{left:-85%;opacity:0}
+  64%{opacity:.75}
+  82%{left:145%;opacity:.55}
+  88%,100%{left:145%;opacity:0}
+}
+@keyframes tabahiCardGlow{
+  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 38px rgba(0,0,0,.34)}
+  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.23),0 20px 46px color-mix(in srgb,var(--card-tint) 13%,rgba(0,0,0,.38))}
+}
+.page-tabs a{position:relative;overflow:hidden}
+.page-tabs a::after{
+  content:"";position:absolute;left:15%;right:15%;bottom:3px;height:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .28s ease;box-shadow:0 0 12px var(--accent)
+}
+.page-tabs a:hover::after,.page-tabs a[aria-current="page"]::after{transform:scaleX(1)}
+.browse-group-head::after{background:linear-gradient(90deg,var(--stroke-2),var(--accent),var(--stroke-2));background-size:220% 100%;animation:tabahiBrowseLine 6s linear infinite}
+@keyframes tabahiBrowseLine{to{background-position:220% 0}}
+@media(prefers-reduced-motion:reduce){
+  .shop-card,.shop-card::after,.page-tabs a::after,.browse-group-head::after{animation:none!important;transition:none!important}
+  .shop-card::after{display:none}
+}
+@media(max-width:600px){
+  .shop-card{animation:cardIn .55s var(--ease) both,tabahiCardGlow 7s ease-in-out infinite}
+  .shop-card::after{opacity:.35;animation-duration:11s}
+}
 </style>
 </head>
 <body>
