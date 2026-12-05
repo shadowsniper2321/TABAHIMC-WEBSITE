@@ -679,6 +679,115 @@ body::after{background:#450a0a!important;opacity:.24!important;filter:blur(110px
  .ipbox button{padding:0 14px;font-size:.82rem}
 }
 
+
+/* REAPER-INSPIRED TABAHIMC HOMEPAGE — structural redesign */
+:root{--bg:#080809;--accent:#d51f32;--accent2:#f04452;--text:#f7f4f4;--muted:#a7a0a2}
+body{background:#080809!important;color:#f7f4f4}
+body::before{width:560px;height:560px;left:-180px;top:100px;background:#690e19!important;opacity:.30!important;filter:blur(125px)!important}
+body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!important;opacity:.34!important;filter:blur(130px)!important}
+.top{height:76px;padding-inline:clamp(18px,5vw,76px);background:rgba(8,8,9,.94)!important;border-bottom:1px solid rgba(239,68,68,.15)!important;backdrop-filter:blur(16px)}
+.brand{font-family:var(--head);font-size:1.08rem;letter-spacing:.08em}
+.brand .logo{width:38px;height:38px;object-fit:contain}
+#nav{gap:clamp(12px,2vw,28px)}
+#nav a{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#c8bfc1}
+#nav a:hover{color:#fff}
+.mini-copy{border:1px solid rgba(239,68,68,.25)!important;background:#151012!important;border-radius:8px!important}
+.store-btn{background:#c51d30!important;border:1px solid #ed4655!important;border-radius:8px!important;letter-spacing:.1em;text-transform:uppercase}
+.reaper-hero{position:relative;isolation:isolate;max-width:1440px;min-height:650px;margin:auto;padding:clamp(70px,9vw,126px) clamp(20px,7vw,104px) 76px!important;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)!important;align-items:center!important;gap:clamp(32px,5vw,82px)!important;overflow:hidden}
+.reaper-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#080809 0%,rgba(8,8,9,.97) 40%,rgba(8,8,9,.56) 100%),radial-gradient(ellipse at 75% 45%,rgba(135,15,31,.22),transparent 55%);pointer-events:none}
+.reaper-copy{position:relative;z-index:2;max-width:680px}
+.reaper-eyebrow,.reaper-section-kicker{display:flex;align-items:center;gap:11px;color:#f05a68;font:700 .72rem var(--ui);letter-spacing:.2em;text-transform:uppercase;margin-bottom:23px}
+.reaper-pulse,.reaper-live-dot{width:8px;height:8px;border-radius:50%;background:#ed3449;box-shadow:0 0 14px #ed3449;display:inline-block}
+.eyebrow-line{height:1px;width:44px;background:#67212a}
+.reaper-copy .status{display:inline-flex;margin-bottom:18px;padding:7px 12px;border:1px solid rgba(239,68,68,.2);background:rgba(24,12,14,.8);border-radius:5px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.reaper-copy h1{font-family:var(--head);font-size:clamp(3.7rem,8.5vw,7.8rem)!important;line-height:.98!important;letter-spacing:.015em!important;color:#fff;text-transform:uppercase;text-shadow:0 8px 42px rgba(198,25,48,.25);margin:0 0 14px}
+.reaper-copy .lead{font:700 clamp(1rem,2vw,1.45rem) var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#f05a68;margin:0 0 13px}
+.reaper-description{max-width:470px;color:#aaa1a4;font-size:.96rem;line-height:1.8;margin:0 0 28px}
+.reaper-ip{max-width:500px;display:grid!important;grid-template-columns:1fr auto;gap:3px 14px!important;padding:14px 15px!important;background:rgba(20,15,17,.9)!important;border:1px solid rgba(239,68,68,.25)!important;border-radius:9px!important;box-shadow:0 14px 45px rgba(0,0,0,.3)}
+.ip-copy-label{grid-column:1/-1;color:#8e8185;font:700 .62rem var(--ui);letter-spacing:.19em}
+.reaper-ip code{font-size:1.02rem!important;color:#fff;letter-spacing:.05em}
+.reaper-ip button{grid-column:2;grid-row:2;background:#c51d30!important;color:#fff!important;border:1px solid #e74858!important;border-radius:6px!important;padding:10px 18px!important;font:700 .72rem var(--ui)!important;letter-spacing:.12em}
+.reaper-actions{display:flex;gap:12px;flex-wrap:wrap;margin:17px 0 28px}
+.reaper-actions .btn{min-height:46px;padding:0 20px;border-radius:7px!important;font:700 .72rem var(--ui);letter-spacing:.12em;text-transform:uppercase}
+.reaper-actions .btn.ghost{background:transparent!important;border:1px solid rgba(239,68,68,.34)!important;color:#f6e9eb!important}
+.reaper-store-link{background:#c51d30!important;border:1px solid #e74858!important;color:#fff!important}
+.reaper-mini-stats{display:flex!important;gap:12px!important;max-width:500px}
+.reaper-mini-stat{flex:1;min-width:0;padding:12px 15px!important;border:1px solid rgba(239,68,68,.16)!important;border-radius:8px!important;background:rgba(18,14,15,.82)!important}
+.reaper-mini-stat .stat-value{font:700 1.45rem var(--head);color:#fff}
+.reaper-mini-stat .stat-label{font:600 .63rem var(--ui);letter-spacing:.12em;color:#a99da0}
+.reaper-stage{position:relative;min-height:450px;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0 0 14px!important}
+.reaper-art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.art-ring{position:absolute;width:min(34vw,410px);aspect-ratio:1;border:1px solid rgba(239,68,68,.24);border-radius:50%;box-shadow:0 0 70px rgba(180,20,42,.10),inset 0 0 65px rgba(180,20,42,.08)}
+.art-ring-one{transform:rotateX(68deg) rotateZ(-24deg) scaleY(.72)}
+.art-ring-two{width:min(28vw,330px);transform:rotateX(68deg) rotateZ(42deg) scaleY(.72);border-color:rgba(239,68,68,.13)}
+.art-cross{position:absolute;width:min(30vw,360px);height:min(30vw,360px);background:linear-gradient(135deg,transparent 48.8%,rgba(239,68,68,.2) 49.5%,rgba(239,68,68,.2) 50.5%,transparent 51.2%),linear-gradient(45deg,transparent 48.8%,rgba(239,68,68,.13) 49.5%,rgba(239,68,68,.13) 50.5%,transparent 51.2%)}
+.art-core{width:190px;height:220px;display:grid;place-items:center;clip-path:polygon(50% 0,91% 17%,84% 76%,50% 100%,16% 76%,9% 17%);background:linear-gradient(145deg,rgba(120,17,32,.92),rgba(18,10,13,.98) 65%);border:1px solid rgba(239,68,68,.5);filter:drop-shadow(0 0 45px rgba(213,31,50,.3))}
+.art-core span{font:4.6rem var(--head);color:#f4dadd;text-shadow:0 0 30px rgba(239,68,68,.65)}
+.art-caption{position:absolute;top:12%;font:700 .65rem var(--ui);letter-spacing:.32em;color:rgba(244,210,215,.5)}
+.reaper-live{position:relative;z-index:2;width:min(100%,440px);padding:20px 22px!important;background:rgba(12,10,11,.94)!important;border:1px solid rgba(239,68,68,.35)!important;border-radius:12px!important;box-shadow:0 24px 75px rgba(0,0,0,.58),0 0 45px rgba(150,15,35,.12)!important;backdrop-filter:blur(14px)}
+.reaper-live .live-card-heading{display:flex;align-items:center;gap:10px;color:#f0d9dc;font:700 .68rem var(--ui);letter-spacing:.17em;margin-bottom:16px}
+.reaper-live-main{display:flex;align-items:center;gap:17px}
+.reaper-live .hero-logo{width:64px;height:64px;object-fit:contain;border-radius:10px}
+.reaper-live .counter{font:700 2.45rem var(--head);color:#fff}
+.reaper-live .counter-label{font:600 .64rem var(--ui);letter-spacing:.12em;color:#a99da0}
+.reaper-live .bar{height:5px;margin-top:17px;background:#332126;border-radius:20px;overflow:hidden}
+.reaper-live .bar i{background:linear-gradient(90deg,#971528,#fa5264)!important;border-radius:20px}
+.reaper-store-strip{max-width:1280px;margin:0 auto;padding:38px clamp(20px,6vw,80px) 100px}
+.reaper-store-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.reaper-store-heading .reaper-section-kicker{margin:0 0 8px}
+.reaper-store-heading h2{font:700 clamp(1.65rem,3.2vw,2.5rem) var(--head);letter-spacing:.035em;color:#fff}
+.reaper-store-heading>p{max-width:310px;color:#95898d;font-size:.85rem;line-height:1.7}
+.reaper-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reaper-category{position:relative;min-height:220px;padding:22px 22px 20px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(145deg,rgba(27,17,19,.96),rgba(12,11,12,.98));border:1px solid rgba(239,68,68,.19);border-radius:11px;transition:transform .22s,border-color .22s,background .22s}
+.reaper-category:after{content:"";position:absolute;width:150px;height:150px;right:-40px;top:35px;border-radius:50%;background:var(--category-glow,rgba(220,38,55,.16));filter:blur(55px);pointer-events:none}
+.reaper-category:hover{transform:translateY(-5px);border-color:rgba(239,68,68,.5);background:linear-gradient(145deg,rgba(39,19,23,.98),rgba(14,12,13,.98))}
+.category-index{font:700 .62rem var(--ui);letter-spacing:.16em;color:#a79a9d}
+.category-symbol{align-self:flex-end;margin-top:-2px;font-size:2rem;color:var(--category-accent,#ed4658);text-shadow:0 0 25px var(--category-glow,rgba(220,38,55,.4))}
+.category-title{font:700 1.18rem var(--head);letter-spacing:.045em;margin:10px 0 7px}
+.category-desc{max-width:260px;color:#9e9295;font-size:.79rem;line-height:1.65}
+.category-cta{margin-top:auto;padding-top:20px;color:var(--category-accent,#f05a68);font:700 .67rem var(--ui);letter-spacing:.14em}
+.category-cta b{padding-left:8px}
+.coin-category{--category-accent:#e8bd48;--category-glow:rgba(205,155,30,.2);border-color:rgba(232,189,72,.19)}
+.key-category{--category-accent:#b58bfa;--category-glow:rgba(143,91,220,.2);border-color:rgba(181,139,250,.18)}
+#onlinePlayers,#storeShowcase,#storeSearch,#join,#faq,#discord,.site-footer,.sticky-bar{display:none!important}
+@media(max-width:900px){
+ .reaper-hero{grid-template-columns:1fr!important;min-height:auto;padding-top:66px!important;gap:20px!important}
+ .reaper-copy{max-width:720px}
+ .reaper-stage{min-height:340px}
+ .art-ring{width:min(65vw,340px)}
+ .art-ring-two{width:min(52vw,275px)}
+ .art-cross{width:min(58vw,300px);height:min(58vw,300px)}
+ .reaper-store-strip{padding-top:24px}
+}
+@media(max-width:640px){
+ .top{height:auto;min-height:66px;padding:12px 15px;gap:10px;flex-wrap:wrap}
+ #nav{order:3;width:100%;justify-content:center;overflow:auto;padding:5px 0}
+ .top .mini-copy{display:none}
+ .reaper-hero{padding:48px 18px 38px!important;gap:12px!important}
+ .reaper-eyebrow{font-size:.59rem;letter-spacing:.13em;margin-bottom:17px}
+ .reaper-copy h1{font-size:clamp(3.2rem,16vw,5.4rem)!important}
+ .reaper-description{font-size:.86rem}
+ .reaper-ip{grid-template-columns:1fr auto;padding:12px!important}
+ .reaper-ip code{font-size:.83rem!important}
+ .reaper-ip button{padding:9px 11px!important}
+ .reaper-actions .btn{flex:1;justify-content:center;padding-inline:12px;font-size:.65rem}
+ .reaper-mini-stats{gap:8px!important}
+ .reaper-mini-stat{padding:10px!important}
+ .reaper-mini-stat .stat-value{font-size:1.2rem}
+ .reaper-mini-stat .stat-label{font-size:.54rem;letter-spacing:.07em}
+ .reaper-stage{min-height:280px}
+ .art-core{width:145px;height:170px}
+ .art-core span{font-size:3.5rem}
+ .reaper-live{padding:16px!important}
+ .reaper-live .counter{font-size:2rem}
+ .reaper-store-strip{padding:26px 16px 60px}
+ .reaper-store-heading{display:block}
+ .reaper-store-heading>p{margin-top:8px}
+ .reaper-category-grid{grid-template-columns:1fr;gap:11px}
+ .reaper-category{min-height:185px;padding:19px}
+}
+@media(prefers-reduced-motion:reduce){.reaper-category{transition:none}.reaper-category:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -695,50 +804,76 @@ body::after{background:#450a0a!important;opacity:.24!important;filter:blur(110px
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="hero-text">
-      <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking…</span></div>
-      <h1 id="heroName"></h1>
-      <p id="heroTagline" class="lead"></p>
-      <div class="ipbox">
+  <section class="hero reaper-hero" id="top">
+    <div class="hero-text reaper-copy">
+      <div class="reaper-eyebrow"><span class="reaper-pulse"></span> LIFESTEAL NETWORK <span class="eyebrow-line"></span> JAVA + BEDROCK</div>
+      <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking server…</span></div>
+      <h1 id="heroName">TABAHIMC</h1>
+      <p id="heroTagline" class="lead">SURVIVE. FIGHT. DOMINATE.</p>
+      <p class="reaper-description">Build your empire. Fight for hearts. Make your name feared across the Lifesteal world.</p>
+      <div class="ipbox reaper-ip">
+        <div class="ip-copy-label">JOIN THE SERVER</div>
         <code id="ipText"></code>
-        <button id="copyBtn" type="button"></button>
+        <button id="copyBtn" type="button">COPY IP</button>
       </div>
-      <a id="heroDiscord" class="btn ghost" target="_blank" rel="noopener"></a>
-
-      <div class="live-stats" id="liveStats">
-        <div class="stat">
+      <div class="reaper-actions">
+        <a id="heroDiscord" class="btn ghost" target="_blank" rel="noopener">JOIN DISCORD</a>
+        <a class="btn reaper-store-link" href="store.html">EXPLORE STORE <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="live-stats reaper-mini-stats" id="liveStats">
+        <div class="stat reaper-mini-stat">
           <span class="stat-value" id="statPlayers">–</span>
-          <span class="stat-label" id="statPlayersLabel">players online</span>
+          <span class="stat-label" id="statPlayersLabel">PLAYERS ONLINE</span>
         </div>
-        <div class="stat" id="statDiscord">
+        <div class="stat reaper-mini-stat" id="statDiscord">
           <span class="stat-value" id="statMembers">–</span>
-          <span class="stat-label">Discord members</span>
+          <span class="stat-label">DISCORD MEMBERS</span>
           <span class="stat-sub" id="statPresence" hidden></span>
         </div>
       </div>
     </div>
-
-    <div class="stage">
-      <div class="hero-live loading" id="live" aria-live="polite">
-        <div class="live-card-heading">Live player count</div>
-        <img id="heroLogo" alt="" class="hero-logo">
-        <div class="live-summary">
-          <div class="counter">
-            <span id="playersNow" class="sk">–</span><span class="slash">/</span><span id="playersMax" class="sk">–</span>
+    <div class="stage reaper-stage">
+      <div class="reaper-art" aria-hidden="true">
+        <div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div>
+        <div class="art-cross"></div><div class="art-core"><span>Ｔ</span></div>
+        <div class="art-caption">CLAIM YOUR LEGACY</div>
+      </div>
+      <div class="hero-live reaper-live loading" id="live" aria-live="polite">
+        <div class="live-card-heading"><span class="reaper-live-dot"></span> LIVE SERVER STATUS</div>
+        <div class="reaper-live-main">
+          <img id="heroLogo" alt="" class="hero-logo">
+          <div class="live-summary">
+            <div class="counter"><span id="playersNow" class="sk">–</span><span class="slash"> / </span><span id="playersMax" class="sk">–</span></div>
+            <div class="counter-label" id="playersLabel">PLAYERS ONLINE RIGHT NOW</div>
           </div>
-          <div class="counter-label" id="playersLabel"></div>
         </div>
         <div class="bar" role="progressbar" aria-label="Server capacity"><i id="playersBar"></i></div>
         <div class="motd" id="motd" hidden></div>
-        <div class="who" id="who" hidden>
-          <div class="who-label" id="whoLabel"></div>
-          <ul id="whoList"></ul>
-        </div>
+        <div class="who" id="who" hidden><div class="who-label" id="whoLabel"></div><ul id="whoList"></ul></div>
       </div>
     </div>
   </section>
 
+  <section class="reaper-store-strip" aria-label="Store categories">
+    <div class="reaper-store-heading">
+      <div><p class="reaper-section-kicker">THE TABAHIMC STORE</p><h2>UPGRADE YOUR GAME.</h2></div>
+      <p>Choose your advantage. Your journey, your legacy.</p>
+    </div>
+    <div class="reaper-category-grid">
+      <a class="reaper-category rank-category" href="store.html?page=ranks">
+        <span class="category-index">01 / RANKS</span><span class="category-symbol">♛</span>
+        <span class="category-title">SERVER RANKS</span><span class="category-desc">Unlock exclusive perks and stand above the rest.</span><span class="category-cta">VIEW RANKS <b>↗</b></span>
+      </a>
+      <a class="reaper-category coin-category" href="store.html?page=coins">
+        <span class="category-index">02 / COINS</span><span class="category-symbol">◈</span>
+        <span class="category-title">GOLD COINS</span><span class="category-desc">Top up your balance and trade your way forward.</span><span class="category-cta">GET COINS <b>↗</b></span>
+      </a>
+      <a class="reaper-category key-category" href="store.html?page=keys">
+        <span class="category-index">03 / KEYS</span><span class="category-symbol">⚿</span>
+        <span class="category-title">CRATE KEYS</span><span class="category-desc">Unlock crates and chase rare rewards.</span><span class="category-cta">GET KEYS <b>↗</b></span>
+      </a>
+    </div>
+  </section>
   <section class="chat-section" id="liveChat" hidden>
     <div class="section-head">
       <div>
