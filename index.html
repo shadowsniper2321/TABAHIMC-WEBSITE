@@ -896,6 +896,37 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
 }
 
 
+
+/* TABAHI lightweight animated hero background — CSS only */
+.reaper-hero:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-3%;
+  pointer-events:none;
+  opacity:.34;
+  background-image:
+    radial-gradient(circle,rgba(255,92,108,.72) 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(207,35,57,.55) 1px,transparent 2px),
+    radial-gradient(ellipse at 76% 38%,rgba(154,17,37,.20),transparent 42%),
+    radial-gradient(ellipse at 18% 86%,rgba(100,12,27,.16),transparent 38%);
+  background-size:118px 118px,187px 187px,100% 100%,100% 100%;
+  background-position:0 0,54px 72px,center,center;
+  transform:translate3d(0,0,0);
+  animation:tabahiHeroParticles 42s linear infinite alternate;
+  contain:paint;
+}
+@keyframes tabahiHeroParticles{
+  from{transform:translate3d(-.6%,.3%,0)}
+  to{transform:translate3d(.6%,-.3%,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .reaper-hero:after{animation:none}
+}
+@media(max-width:600px){
+  .reaper-hero:after{opacity:.22;background-size:150px 150px,230px 230px,100% 100%,100% 100%}
+}
+
 </style>
 </head>
 <body>
