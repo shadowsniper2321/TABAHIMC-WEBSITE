@@ -19,9 +19,9 @@
     }
   },
   "scroll": {
-    "enabled": true,
-    "colourShift": true,
-    "reveal": true
+    "enabled": false,
+    "colourShift": false,
+    "reveal": false
   },
   "redirect": {
     "defaultOrderLink": "https://discord.gg/YGx6kaxDgz"
