@@ -162,7 +162,7 @@
       "colour": "#00BCD4",
       "tagline": "More benefits and exclusive features.",
       "perks": [
-        "Everything in VIP",
+        "Everything in VIP+",
         "5 Extra Homes",
         "VIP+ Chat Prefix"
       ],
@@ -179,7 +179,7 @@
       "colour": "#2979FF",
       "tagline": "Unlock more exclusive privileges.",
       "perks": [
-        "Everything in VIP+",
+        "Everything in ULTRA",
         "ULTRA Prefix",
         "Exclusive Commands"
       ],
@@ -196,7 +196,7 @@
       "colour": "#9C27B0",
       "tagline": "A premium TABAHI MC experience.",
       "perks": [
-        "Everything in ULTRA",
+        "Everything in AURA",
         "AURA Prefix",
         "Exclusive Cosmetics"
       ],
@@ -213,7 +213,7 @@
       "colour": "#FF9100",
       "tagline": "For elite players.",
       "perks": [
-        "Everything in AURA",
+        "Everything in ELITE",
         "ELITE Prefix",
         "Exclusive Perks"
       ],
@@ -230,7 +230,7 @@
       "colour": "#FFD600",
       "tagline": "Powerful exclusive rank.",
       "perks": [
-        "Everything in ELITE",
+        "Everything in GOD",
         "GOD Prefix",
         "Exclusive Benefits"
       ],
@@ -247,7 +247,7 @@
       "colour": "#E91E63",
       "tagline": "Become an immortal legend.",
       "perks": [
-        "Everything in GOD",
+        "Everything in IMMORTAL",
         "IMMORTAL Prefix",
         "Premium Benefits"
       ],
@@ -264,7 +264,7 @@
       "colour": "#FF1744",
       "tagline": "The ultimate TABAHI MC rank.",
       "perks": [
-        "Everything in IMMORTAL",
+        "Everything in TABAHI",
         "TABAHI Prefix",
         "Ultimate Exclusive Perks"
       ],
