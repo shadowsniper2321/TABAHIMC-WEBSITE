@@ -2034,9 +2034,8 @@ async function updateStatus(cfg){
     document.body.classList.add("nav-floating");
     document.documentElement.classList.add("nav-floating");
   }
-  fill(cfg); applyTheme(cfg); setupScrollMotion(); setupReveal(); setupScrollColour(); setupScrollSpy(); setupTilt(cfg); setupCustomCursor();
+  fill(cfg); applyTheme(cfg); setupScrollMotion(); setupReveal(); setupScrollColour(); setupScrollSpy(); setupTilt(cfg);
   if(cfg.animations!==false){ setupLightBackground(); }
-  setupGlassButtons();
   setupStoreSearch(cfg);
   updateStatus(cfg); updateDiscord(cfg); setupLiveChat(cfg);
   setInterval(()=>updateStatus(cfg),Math.max(10,cfg.server.refreshSeconds||30)*1000);
