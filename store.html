@@ -527,6 +527,17 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
   .custom-cursor{display:none!important}
 }
 
+
+/* TABAHI performance mode: preserve the design while avoiding expensive GPU effects */
+body::before,body::after,.stage::before,.light-layer{display:none!important}
+.light-layer::before,.light-layer::after,.light-ray,.light-scale,.mote-container,.mote,.custom-cursor{display:none!important}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.shop-card{animation:none!important;will-change:auto!important;transition:border-color .18s ease,box-shadow .18s ease!important}
+.hero-live,.hero-logo{will-change:auto!important}
+.hero-logo{animation:none!important}
+.status.online .dot::after{animation:none!important}
+html{scroll-behavior:auto}
+
 </style>
 </head>
 <body>
@@ -2452,9 +2463,7 @@ window.addEventListener("popstate",()=>renderPage(pageFromLocation()));
   CONTEXT={cfg,editor:ed,currencyCfg,state:{currency:startCurrency},logoSrc:"",scroll:scrollCfg};
   CONTEXT.logoSrc=await detectLogo(cfg);
   showLogo(CONTEXT.logoSrc,cfg);
-  setupLightBackground();
   setupScrollColour(scrollCfg);
-  setupGlassButtons();
   paintCartCount();
   paintUser();
   wireCartOnce();
