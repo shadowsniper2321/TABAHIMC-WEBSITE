@@ -878,6 +878,23 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
 }
 @media(max-width:390px){.reaper-category-grid{grid-template-columns:1fr!important}.reaper-category{min-height:125px!important}}
 
+
+/* Fix live status card: prevent inherited two-column grid from squeezing its contents */
+.reaper-live{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:min(100%,350px)!important;max-width:350px!important;box-sizing:border-box!important}
+.reaper-live .live-card-heading{width:100%!important;margin:0 0 2px!important;white-space:nowrap!important}
+.reaper-live-main{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-width:0!important}
+.reaper-live .hero-logo{display:block!important;flex:0 0 48px!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;object-fit:contain!important}
+.reaper-live .live-summary{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;grid-column:auto!important;grid-row:auto!important}
+.reaper-live .counter{display:flex!important;align-items:baseline!important;gap:5px!important;white-space:nowrap!important;font-size:1.9rem!important;line-height:1.1!important}
+.reaper-live .counter .slash{margin:0 2px!important}
+.reaper-live .counter-label{white-space:normal!important;line-height:1.35!important;margin:4px 0 0!important}
+.reaper-live .bar{display:block!important;flex:0 0 5px!important;width:100%!important;height:5px!important;margin:3px 0 0!important}
+.reaper-live .motd,.reaper-live .who{width:100%!important;box-sizing:border-box!important}
+@media(max-width:520px){
+ .reaper-live{width:min(100%,320px)!important;max-width:320px!important}
+ .reaper-live .counter{font-size:1.7rem!important}
+}
+
 </style>
 </head>
 <body>
