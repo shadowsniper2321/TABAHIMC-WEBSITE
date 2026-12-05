@@ -749,6 +749,18 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
 .category-cta b{padding-left:8px}
 .coin-category{--category-accent:#e8bd48;--category-glow:rgba(205,155,30,.2);border-color:rgba(232,189,72,.19)}
 .key-category{--category-accent:#b58bfa;--category-glow:rgba(143,91,220,.2);border-color:rgba(181,139,250,.18)}
+
+/* Compact live server status card */
+.reaper-stage{min-height:340px!important}
+.reaper-live{width:min(100%,350px)!important;padding:14px 16px!important;border-radius:9px!important}
+.reaper-live .live-card-heading{font-size:.6rem!important;letter-spacing:.13em!important;margin-bottom:10px!important}
+.reaper-live-main{gap:12px!important}
+.reaper-live .hero-logo{width:46px!important;height:46px!important;border-radius:7px!important}
+.reaper-live .counter{font-size:1.85rem!important;line-height:1!important}
+.reaper-live .counter-label{font-size:.56rem!important;margin:5px 0 0!important}
+.reaper-live .bar{height:4px!important;margin-top:12px!important}
+@media(max-width:900px){.reaper-stage{min-height:285px!important}}
+@media(max-width:520px){.reaper-stage{min-height:250px!important}.reaper-live{width:min(100%,330px)!important;padding:13px 14px!important}.reaper-live .counter{font-size:1.7rem!important}}
 #onlinePlayers,#storeShowcase,#storeSearch,#join,#faq,#discord,.site-footer,.sticky-bar{display:none!important}
 @media(max-width:900px){
  .reaper-hero{grid-template-columns:1fr!important;min-height:auto;padding-top:66px!important;gap:20px!important}
