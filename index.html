@@ -927,6 +927,48 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
   .reaper-hero:after{opacity:.22;background-size:150px 150px,230px 230px,100% 100%,100% 100%}
 }
 
+/* TABAHI floating sparks — lightweight CSS-only motion */
+.tabahi-floating-sparks{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  contain:paint;
+  opacity:.62;
+}
+.tabahi-floating-sparks:before{
+  content:"";
+  position:absolute;
+  inset:-35% -8%;
+  background-image:
+    radial-gradient(circle,rgba(255,116,126,.95) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(235,47,68,.82) 0 1.3px,transparent 2px),
+    radial-gradient(circle,rgba(255,164,132,.72) 0 .8px,transparent 1.7px),
+    radial-gradient(circle,rgba(177,20,43,.9) 0 1px,transparent 2px);
+  background-size:113px 137px,179px 191px,227px 163px,263px 229px;
+  background-position:12px 20px,71px 93px,124px 42px,31px 157px;
+  animation:tabahiSparksRise 24s linear infinite;
+  will-change:background-position;
+}
+.tabahi-floating-sparks:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 100%,rgba(170,18,40,.12),transparent 58%);
+}
+@keyframes tabahiSparksRise{
+  from{background-position:12px 20px,71px 93px,124px 42px,31px 157px}
+  to{background-position:52px -260px,11px -287px,194px -218px,91px -303px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tabahi-floating-sparks:before{animation:none}
+}
+@media(max-width:600px){
+  .tabahi-floating-sparks{opacity:.38}
+  .tabahi-floating-sparks:before{background-size:150px 170px,220px 230px,270px 200px,300px 260px}
+}
+
 </style>
 </head>
 <body>
@@ -944,6 +986,7 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
 
 <main id="main">
   <section class="hero reaper-hero" id="top">
+    <div class="tabahi-floating-sparks" aria-hidden="true"></div>
     <div class="hero-text reaper-copy">
       <div class="reaper-eyebrow"><span class="reaper-pulse"></span> LIFESTEAL NETWORK <span class="eyebrow-line"></span> JAVA + BEDROCK</div>
       <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking server…</span></div>
