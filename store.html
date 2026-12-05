@@ -2009,34 +2009,74 @@ function buildKeyCard(item,index,page,colour,items){
   card.appendChild(art);
 
   const head=el("div","shop-head");
-  head.appendChild(el("h3",null,item.name||"Key bundle"));
-  const badge=buildBadge(item.badge||(item.featured?"Best value":""));
+  head.appendChild(el("h3",null,item.name||"Key"));
+  const badge=buildBadge(item.badge||(item.featured?"Popular":""));
   if(badge) head.appendChild(badge);
   card.appendChild(head);
 
   card.appendChild(el("p","shop-tag",item.tagline||item.description||""));
   card.appendChild(buildPerks(item.perks));
 
+  const qtyField=el("div","coin-quantity-field");
+  const qtyLabel=el("label",null,"Quantity");
+  const qtyInput=el("input","coin-quantity-input");
+  qtyInput.type="number";
+  qtyInput.min="1";
+  qtyInput.max="1000";
+  qtyInput.step="1";
+  qtyInput.value="1";
+  qtyInput.inputMode="numeric";
+  qtyInput.setAttribute("aria-label",item.name+" quantity");
+  qtyField.append(qtyLabel,qtyInput);
+  card.appendChild(qtyField);
+
   const foot=el("div","key-foot");
-  foot.appendChild(buildPrice(item,""));
-  foot.appendChild(buildBuy(item,page,null,{pageId:"keys",items,index}));
+  const total=el("div","coin-custom-total");
+  total.appendChild(el("span",null,"Total price"));
+  const totalValue=el("b",null,"—");
+  total.appendChild(totalValue);
+  foot.appendChild(total);
+
+  const buy=el("button","btn shop-cta",item.buttonText||"Buy Keys");
+  buy.type="button";
+  foot.appendChild(buy);
   card.appendChild(foot);
 
-  card.classList.add("is-clickable");
-  card.tabIndex=0;
-  card.setAttribute("role","link");
-  card.setAttribute("aria-label",(item.name||"Key bundle")+" - view details");
-  card.addEventListener("click",event=>{
-    if(event.target.closest("a,button")) return;
-    openItemPage("keys",items,index);
+  const currency=CONTEXT.currencyCfg.options[CONTEXT.state.currency]||{};
+  const unit=numericFor(item,CONTEXT.state.currency,CONTEXT.currencyCfg);
+  const refresh=()=>{
+    const quantity=Number(qtyInput.value);
+    const valid=Number.isInteger(quantity)&&quantity>=1&&quantity<=1000&&unit!==null;
+    buy.disabled=!valid;
+    buy.style.opacity=valid?"1":".5";
+    totalValue.textContent=valid?formatAmount(unit*quantity,currency):"Enter 1–1000";
+  };
+  qtyInput.addEventListener("input",refresh);
+  buy.addEventListener("click",event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    const quantity=Number(qtyInput.value);
+    if(!Number.isInteger(quantity)||quantity<1||quantity>1000){
+      toast("Enter a quantity between 1 and 1,000");
+      qtyInput.focus();
+      return;
+    }
+    const orderItem={
+      ...item,
+      name:quantity.toLocaleString("en-IN")+" × "+(item.name||"Key"),
+      amount:"x"+quantity,
+      price:{
+        INR:Number((Number(item.price?.INR||0)*quantity).toFixed(2)),
+        USD:Number((Number(item.price?.USD||0)*quantity).toFixed(2))
+      },
+      keyQuantity:quantity,
+      checkoutNote:"Order summary: "+quantity.toLocaleString("en-IN")+" × "+(item.name||"Key")+". Total: "+formatAmount(unit*quantity,currency)+". This website opens a Discord order ticket; payment is handled manually by the server team."
+    };
+    openCheckout(orderItem,page);
   });
-  card.addEventListener("keydown",event=>{
-    if(event.target.closest("a,button,input,textarea")) return;
-    if(event.key==="Enter"||event.key===" "){ event.preventDefault(); openItemPage("keys",items,index); }
-  });
+  refresh();
   return card;
 }
-
 
 /* ---------- item detail view + ticket guide (ranks, coins and keys) ---------- */
 function itemTicketText(item,index,page,items,cfg,username){
