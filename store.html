@@ -568,6 +568,26 @@ html{scroll-behavior:auto}
 .shop-card--key .key-svg{display:block!important;width:68px!important;height:68px!important;overflow:visible;filter:drop-shadow(0 5px 7px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(168,85,247,.28))}
 @media(max-width:640px){.shop-card--key .key-svg{width:58px!important;height:58px!important}}
 
+
+/* TABAHI Coins — premium gold medallion and tidy custom-order panel */
+.shop-card--coin{position:relative!important;max-width:540px!important;margin-inline:auto!important;padding:26px 28px 24px!important;border:1px solid rgba(234,179,8,.34)!important;border-radius:20px!important;background:radial-gradient(90% 45% at 50% 0%,rgba(234,179,8,.16),transparent 78%),linear-gradient(155deg,rgba(28,22,10,.97),rgba(9,10,14,.99) 72%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 16px 38px rgba(0,0,0,.3)!important;gap:0!important}
+.shop-card--coin.is-featured{border-color:rgba(250,204,21,.58)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(234,179,8,.12),0 18px 42px rgba(0,0,0,.34)!important}
+.shop-card--coin .shop-badge{top:14px!important;right:14px!important;background:rgba(234,179,8,.14)!important;color:#ffe28a!important;border:1px solid rgba(250,204,21,.32)!important;letter-spacing:.1em!important}
+.shop-card--coin .coin-visual{width:104px!important;height:104px!important;margin:4px auto 16px!important;border:1px solid rgba(250,204,21,.38)!important;background:radial-gradient(circle,rgba(250,204,21,.2),rgba(18,14,8,.9) 72%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 28px rgba(0,0,0,.35),0 0 24px rgba(234,179,8,.12)!important}
+.shop-card--coin .coin-svg{width:92px!important;height:92px!important;display:block!important;filter:drop-shadow(0 7px 8px rgba(0,0,0,.45))}
+.shop-card--coin .shop-head h3{font:700 1.35rem var(--head)!important;color:#fff!important;letter-spacing:.02em}
+.shop-card--coin .shop-tag{font-size:.84rem!important;color:#c5bd9f!important;line-height:1.55!important;max-width:390px!important;margin:7px auto 16px!important}
+.shop-card--coin .coin-quantity-field{gap:8px!important;margin:10px 0 12px!important}
+.shop-card--coin .coin-quantity-field label{font-size:.7rem!important;letter-spacing:.12em!important;color:#d6c58c!important}
+.shop-card--coin .coin-quantity-input{min-height:50px!important;border:1px solid rgba(250,204,21,.35)!important;background:rgba(255,255,255,.045)!important;border-radius:11px!important;font-size:1.08rem!important}
+.shop-card--coin .coin-quantity-input:focus{outline-color:#eab308!important}
+.shop-card--coin .coin-custom-total{padding:13px 15px!important;margin:3px 0 15px!important;border:1px solid rgba(250,204,21,.3)!important;background:linear-gradient(100deg,rgba(234,179,8,.13),rgba(234,179,8,.055))!important;border-radius:12px!important}
+.shop-card--coin .coin-custom-total span{color:#d7c99e!important;font-size:.7rem!important;letter-spacing:.1em!important}
+.shop-card--coin .coin-custom-total b{font-size:1.35rem!important;color:#ffdf70!important}
+.shop-card--coin .shop-cta{min-height:46px!important;border-radius:11px!important;background:linear-gradient(110deg,#d69b16,#f4cf58 55%,#b77912)!important;color:#1b1304!important;border:1px solid #ffe08a!important;font-weight:900!important;letter-spacing:.08em!important;box-shadow:0 7px 18px rgba(234,179,8,.14)!important}
+.shop-card--coin .shop-cta:disabled{filter:grayscale(.6)!important;box-shadow:none!important}
+@media(max-width:640px){.shop-card--coin{padding:22px 17px 19px!important}.shop-card--coin .coin-visual{width:90px!important;height:90px!important}.shop-card--coin .coin-svg{width:80px!important;height:80px!important}.shop-card--coin .shop-head h3{font-size:1.15rem!important}}
+
 </style>
 </head>
 <body>
@@ -1775,20 +1795,11 @@ function buildCoinCard(item,index,page,colour,items){
   if(badge) card.appendChild(badge);
 
   const visual=el("div","coin-visual");
-  if(item.image){
-    const im=el("img","coin-img");
-    im.src=assetUrl(item.image);
-    im.alt=(item.name||"coins")+" icon";
-    im.loading="lazy";
-    im.decoding="async";
-    im.onerror=()=>{
-      visual.innerHTML="";
-      visual.appendChild(el("div","coin-disc",String(item.amount||"")));
-    };
-    visual.appendChild(im);
-  }else{
-    visual.appendChild(el("div","coin-disc",String(item.amount||"COIN")));
-  }
+  visual.setAttribute("aria-hidden","true");
+  visual.innerHTML = `<svg class="coin-svg" viewBox="0 0 120 120">
+    <defs><linearGradient id="coinGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".2" stop-color="#facc15"/><stop offset=".48" stop-color="#b77912"/><stop offset=".72" stop-color="#ffe58a"/><stop offset="1" stop-color="#8a5208"/></linearGradient><radialGradient id="coinFace" cx="35%" cy="25%" r="75%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".42" stop-color="#eab83e"/><stop offset="1" stop-color="#8c5109"/></radialGradient></defs>
+    <circle cx="60" cy="60" r="51" fill="#4a2d08" opacity=".55"/><circle cx="60" cy="57" r="48" fill="url(#coinGold)" stroke="#fff0a8" stroke-width="2.5"/><circle cx="60" cy="57" r="39" fill="url(#coinFace)" stroke="#8e5a12" stroke-width="2"/><circle cx="60" cy="57" r="33" fill="none" stroke="#fff0a8" stroke-width="1.5" stroke-dasharray="2 4" opacity=".8"/><path d="M60 31 65 48 83 48 68 59 74 77 60 66 46 77 52 59 37 48 55 48Z" fill="#fff0ae" stroke="#9a6414" stroke-width="1.4" stroke-linejoin="round"/><path d="M25 32a42 42 0 0 1 35-19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M95 79a42 42 0 0 1-35 19" fill="none" stroke="#6d430b" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  </svg>`;
   card.appendChild(visual);
 
   const body=el("div","shop-body");
