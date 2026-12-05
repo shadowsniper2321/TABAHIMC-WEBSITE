@@ -800,6 +800,84 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
 }
 @media(prefers-reduced-motion:reduce){.reaper-category{transition:none}.reaper-category:hover{transform:none}}
 
+
+/* ---------- Final global size correction: compact desktop + mobile ---------- */
+.top{padding:9px clamp(14px,3vw,34px)!important;gap:14px!important}
+.brand{font-size:.92rem!important;gap:9px!important}
+.logo{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important}
+#nav a{font-size:.78rem!important;padding:6px 9px!important}
+.mini-copy{font-size:.72rem!important;padding:6px 7px 6px 10px!important}
+.hero.reaper-hero{max-width:1120px!important;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;gap:28px!important;padding:42px 28px 24px!important}
+.reaper-eyebrow{font-size:.62rem!important;margin-bottom:12px!important;letter-spacing:.14em!important}
+.reaper-copy .status{font-size:.72rem!important;padding:5px 11px!important;margin-bottom:12px!important}
+.reaper-copy h1{font-size:clamp(2.5rem,5vw,4rem)!important;margin-bottom:10px!important}
+.reaper-copy .lead{font-size:.94rem!important;margin-bottom:12px!important}
+.reaper-description{font-size:.82rem!important;line-height:1.55!important;margin-bottom:14px!important}
+.reaper-ip{max-width:420px!important;margin-bottom:10px!important;padding:10px 12px!important;gap:7px!important}
+.reaper-ip .ip-copy-label{font-size:.57rem!important}
+.reaper-ip code{font-size:.88rem!important;padding:5px 0!important}
+.reaper-ip button{font-size:.64rem!important;padding:8px 12px!important}
+.reaper-actions{gap:8px!important;margin:10px 0 16px!important}
+.reaper-actions .btn{min-height:38px!important;padding:0 14px!important;font-size:.65rem!important}
+.reaper-mini-stats{max-width:420px!important;gap:8px!important}
+.reaper-mini-stat{padding:9px 11px!important}
+.reaper-mini-stat .stat-value{font-size:1.18rem!important}
+.reaper-mini-stat .stat-label{font-size:.56rem!important}
+.reaper-stage{min-height:270px!important;padding-bottom:8px!important}
+.art-ring{width:min(27vw,330px)!important}
+.art-ring-two{width:min(22vw,265px)!important}
+.art-cross{width:min(24vw,290px)!important;height:min(24vw,290px)!important}
+.art-core{width:145px!important;height:170px!important}
+.art-core span{font-size:3.5rem!important}
+.art-caption{font-size:.55rem!important}
+.reaper-live{width:min(100%,320px)!important;padding:12px 14px!important}
+.reaper-live .live-card-heading{font-size:.56rem!important;margin-bottom:8px!important}
+.reaper-live .hero-logo{width:40px!important;height:40px!important}
+.reaper-live .counter{font-size:1.65rem!important}
+.reaper-live .counter-label{font-size:.54rem!important}
+.reaper-live .bar{margin-top:9px!important}
+.reaper-store-strip{max-width:1120px!important;padding:26px 28px 54px!important}
+.reaper-store-heading{margin-bottom:16px!important}
+.reaper-store-heading h2{font-size:1.65rem!important}
+.reaper-store-heading>p{font-size:.76rem!important}
+.reaper-category-grid{gap:12px!important}
+.reaper-category{min-height:165px!important;padding:16px!important}
+.category-symbol{font-size:1.55rem!important}
+.category-title{font-size:1rem!important;margin:7px 0 5px!important}
+.category-desc{font-size:.72rem!important}
+.category-cta{font-size:.6rem!important;padding-top:12px!important}
+@media(max-width:900px){
+ .hero.reaper-hero{grid-template-columns:1fr!important;padding:34px 22px 18px!important;gap:12px!important}
+ .reaper-stage{min-height:240px!important}
+ .art-ring{width:min(55vw,300px)!important}.art-ring-two{width:min(46vw,250px)!important}
+ .art-cross{width:min(50vw,270px)!important;height:min(50vw,270px)!important}
+ .reaper-store-strip{padding:22px 22px 44px!important}
+}
+@media(max-width:640px){
+ .top{padding:9px 12px!important;min-height:54px!important}
+ .brand{font-size:.82rem!important}
+ .logo{width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important}
+ #nav a{font-size:.7rem!important;padding:5px 8px!important}
+ .reaper-hero{padding:30px 16px 14px!important;gap:8px!important}
+ .reaper-copy h1{font-size:clamp(2.6rem,13vw,4rem)!important}
+ .reaper-description{font-size:.78rem!important}
+ .reaper-ip code{font-size:.76rem!important}
+ .reaper-actions .btn{min-height:35px!important;font-size:.59rem!important}
+ .reaper-mini-stat{padding:8px!important}
+ .reaper-stage{min-height:215px!important}
+ .reaper-live{width:min(100%,290px)!important;padding:10px 12px!important}
+ .reaper-live .counter{font-size:1.5rem!important}
+ .reaper-store-strip{padding:18px 16px 38px!important}
+ .reaper-store-heading h2{font-size:1.4rem!important}
+ .reaper-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .reaper-category{min-height:145px!important;padding:11px!important}
+ .category-symbol{font-size:1.25rem!important}
+ .category-title{font-size:.82rem!important}
+ .category-desc{font-size:.65rem!important;line-height:1.45!important}
+ .category-cta{font-size:.53rem!important;letter-spacing:.07em!important}
+}
+@media(max-width:390px){.reaper-category-grid{grid-template-columns:1fr!important}.reaper-category{min-height:125px!important}}
+
 </style>
 </head>
 <body>
