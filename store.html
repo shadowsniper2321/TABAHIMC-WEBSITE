@@ -538,6 +538,10 @@ body::before,body::after,.stage::before,.light-layer{display:none!important}
 .status.online .dot::after{animation:none!important}
 html{scroll-behavior:auto}
 
+
+/* Stable brand mark: no image size jumps or cover-cropping */
+.store-brand img,.brand-logo,#logo{object-fit:contain;object-position:center;flex:0 0 auto}
+
 </style>
 </head>
 <body>
@@ -1068,20 +1072,10 @@ function el(tag,cls,text){
 /* ---------- logo detection ---------- */
 /* Tries config.json -> logoPath first, then every common logo file name, and keeps the first one that loads. */
 /* auto logo: fall back to the server icon fetched from config.json -> serverIp */
-function serverIconCandidates(cfg){
-  const ip=String((cfg&&cfg.serverIp)||"").trim();
-  if(!ip) return [];
-  const host=ip.split(":")[0];
-  return ["https://api.mcstatus.io/v2/icon/"+encodeURIComponent(host)];
-}
 function detectLogo(cfg){
-  /* configured logo first, then the server icon from config.json -> serverIp, then the usual names */
+  /* Always prefer the configured TABAHIMC brand asset; never replace it with a changing server icon. */
   const configured=String(cfg.logoPath||"").trim();
-  const icon=serverIconCandidates(cfg);
-  /* with no logo file configured, try the live server icon first so no missing file is requested */
-  const wanted=configured
-    ? [configured].concat(icon, LOGO_CANDIDATES)
-    : icon.concat(LOGO_CANDIDATES);
+  const wanted=configured?[configured].concat(LOGO_CANDIDATES):LOGO_CANDIDATES;
   const unique=[...new Set(wanted)];
   return new Promise(resolve=>{
     let index=0;
@@ -1102,9 +1096,20 @@ function detectLogo(cfg){
 function showLogo(src,cfg){
   const img=$("logo"), fallback=$("logoFallback");
   if(src){
-    img.src=src;
+    img.alt="TABAHIMC logo";
+    img.width=42; img.height=42;
+    img.loading="eager"; img.decoding="async";
+    img.onerror=()=>{ img.style.visibility="hidden"; };
+    img.onload=()=>{ img.style.visibility="visible"; };
     img.hidden=false;
     if(fallback) fallback.hidden=true;
+    if(img.dataset.logoSrc!==src){
+      img.style.visibility="hidden";
+      img.dataset.logoSrc=src;
+      img.src=src;
+    }else if(img.complete&&img.naturalWidth){
+      img.style.visibility="visible";
+    }
     $("favicon").href=src;
   }else{
     img.hidden=true;
