@@ -76,61 +76,75 @@
       "navLabel": "Keys",
       "colour": "purple",
       "title": "Crate Keys",
-      "subtitle": "Get keys and unlock exclusive crate rewards.",
-      "boardTitle": "Key Packages",
-      "boardText": "Choose your crate key package.",
-      "note": "",
+      "subtitle": "Choose your key type and select the quantity you want.",
+      "boardTitle": "Available Keys",
+      "boardText": "Each listed price is for one key. Select your quantity before checkout.",
+      "note": "Prices shown are for 1 key. Choose quantity to calculate your total.",
       "buttonText": "Buy Keys",
       "cards": [
         {
-          "name": "3 Crate Keys",
-          "amount": "x3",
+          "name": "Special Key",
+          "amount": "SPECIAL",
           "image": "assets/key.png",
           "price": {
-            "INR": 149,
-            "USD": 1.99
+            "INR": 100,
+            "USD": 1.2
           },
-          "colour": "purple",
-          "tagline": "Starter key package.",
+          "colour": "#eab308",
+          "tagline": "A special crate key for exclusive rewards.",
           "perks": [
-            "3 Crate Keys"
+            "₹100 per key"
           ],
           "featured": false,
           "badge": ""
         },
         {
-          "name": "10 Crate Keys",
-          "amount": "x10",
+          "name": "Monthly Key",
+          "amount": "MONTHLY",
           "image": "assets/key.png",
           "price": {
-            "INR": 399,
-            "USD": 4.99
+            "INR": 150,
+            "USD": 1.8
           },
-          "colour": "#a855f7",
-          "tagline": "Popular key package.",
+          "colour": "#3b82f6",
+          "tagline": "Monthly crate key for special rewards.",
           "perks": [
-            "10 Crate Keys",
-            "1 Bonus Key"
+            "₹150 per key"
           ],
           "featured": true,
-          "badge": "Popular"
+          "badge": "POPULAR"
         },
         {
-          "name": "25 Crate Keys",
-          "amount": "x25",
+          "name": "Rare Key",
+          "amount": "RARE",
           "image": "assets/key.png",
           "price": {
-            "INR": 899,
-            "USD": 11.99
+            "INR": 29,
+            "USD": 0.35
           },
-          "colour": "magenta",
-          "tagline": "Collector key package.",
+          "colour": "#a855f7",
+          "tagline": "A rare crate key for exciting rewards.",
           "perks": [
-            "25 Crate Keys",
-            "5 Legendary Keys"
+            "₹29 per key"
           ],
           "featured": false,
-          "badge": "Collector"
+          "badge": ""
+        },
+        {
+          "name": "Spawner Key",
+          "amount": "SPAWNER",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 50,
+            "USD": 0.6
+          },
+          "colour": "#14b8a6",
+          "tagline": "Unlock spawner-themed crate rewards.",
+          "perks": [
+            "₹50 per key"
+          ],
+          "featured": false,
+          "badge": ""
         }
       ]
     }
