@@ -542,6 +542,26 @@ html{scroll-behavior:auto}
 /* Stable brand mark: no image size jumps or cover-cropping */
 .store-brand img,.brand-logo,#logo{object-fit:contain;object-position:center;flex:0 0 auto}
 
+
+/* TABAHI crate keys — refined premium key cards */
+.shop-card--key{min-height:300px!important;padding:20px!important;border:1px solid color-mix(in srgb,var(--c) 42%,rgba(255,255,255,.12))!important;border-left:1px solid color-mix(in srgb,var(--c) 58%,rgba(255,255,255,.12))!important;border-radius:17px!important;background:radial-gradient(85% 55% at 50% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 75%),linear-gradient(155deg,rgba(25,17,31,.96),rgba(8,10,16,.98) 72%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px rgba(0,0,0,.24)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.shop-card--key:hover{transform:translateY(-4px)!important;border-color:color-mix(in srgb,var(--c) 72%,white)!important;box-shadow:0 18px 38px rgba(0,0,0,.34),0 0 24px color-mix(in srgb,var(--c) 13%,transparent)!important}
+.shop-card--key.is-featured{border-color:color-mix(in srgb,var(--c) 70%,white)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent),0 16px 36px rgba(0,0,0,.3)!important}
+.shop-card--key .key-art{justify-content:space-between;align-items:center;margin-bottom:18px}
+.shop-card--key .key-visual{width:82px;height:82px;border-radius:18px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 20%,transparent),rgba(255,255,255,.025) 70%);border:1px solid color-mix(in srgb,var(--c) 38%,rgba(255,255,255,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.28)}
+.shop-card--key .key-img{width:64px;height:64px;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--c) 40%,transparent))}
+.shop-card--key .key-qty{font:700 .72rem var(--ui);letter-spacing:.12em;color:color-mix(in srgb,var(--c) 72%,white);border-color:color-mix(in srgb,var(--c) 30%,rgba(255,255,255,.12));background:color-mix(in srgb,var(--c) 10%,rgba(8,10,16,.8));padding:7px 11px}
+.shop-card--key .shop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.shop-card--key .shop-head h3{font:700 1.12rem var(--head);letter-spacing:.025em;color:#fff}
+.shop-card--key .shop-tag{font-size:.82rem;line-height:1.55;color:#aeb2c0;min-height:2.5em;margin:0 0 13px}
+.shop-card--key .shop-perks{display:grid;gap:8px;margin:0 0 16px}
+.shop-card--key .shop-perks li{font-size:.78rem;line-height:1.4;color:#d7d9e2}
+.shop-card--key .key-foot{gap:13px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.shop-card--key .key-foot .shop-price{font:700 1.45rem var(--head);color:#fff}
+.shop-card--key .key-foot .shop-cta{min-height:42px;border-radius:10px;background:linear-gradient(105deg,color-mix(in srgb,var(--c) 82%,#31104c),color-mix(in srgb,var(--c2) 74%,#25102d));border:1px solid color-mix(in srgb,var(--c) 55%,white);font-weight:800;letter-spacing:.06em}
+.shop-card--key .key-foot .shop-add{min-height:42px;border-radius:10px}
+@media(max-width:640px){.shop-card--key{min-height:0!important;padding:16px!important}.shop-card--key .key-visual{width:68px;height:68px}.shop-card--key .key-img{width:54px;height:54px}.shop-card--key .shop-head h3{font-size:1rem}}
+
 </style>
 </head>
 <body>
