@@ -969,6 +969,25 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
   .tabahi-floating-sparks:before{background-size:150px 170px,220px 230px,270px 200px,300px 260px}
 }
 
+
+/* TABAHIMC VOTE SECTION */
+.vote-section{display:block!important;max-width:1240px;margin:0 auto;padding:clamp(52px,7vw,88px) clamp(16px,5vw,56px);position:relative;z-index:1}
+.vote-head{display:flex;align-items:end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:26px}
+.vote-kicker{color:#fb7185;font:700 .72rem var(--ui);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.vote-head h2{font:700 clamp(2rem,4vw,3rem) "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.vote-head p{color:#a7a0a2;max-width:54ch;margin-top:10px}
+.vote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vote-card{position:relative;overflow:hidden;min-height:205px;padding:24px;border:1px solid rgba(239,68,68,.2);border-radius:18px;background:linear-gradient(145deg,rgba(35,13,17,.92),rgba(13,13,15,.98));transition:transform .25s,border-color .25s,box-shadow .25s}
+.vote-card:hover{transform:translateY(-5px);border-color:rgba(248,113,113,.55);box-shadow:0 22px 48px rgba(100,10,25,.2)}
+.vote-card:before{content:"";position:absolute;width:150px;height:150px;right:-55px;top:-65px;border-radius:50%;background:rgba(220,38,55,.14);filter:blur(3px)}
+.vote-number{font:700 .7rem var(--ui);letter-spacing:.16em;color:#fb7185}
+.vote-card h3{font:700 1.25rem "Space Grotesk",sans-serif;margin:15px 0 7px}
+.vote-card p{font-size:.88rem;color:#a7a0a2;min-height:44px}
+.vote-link{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:10px 15px;border-radius:10px;background:#c51d31;color:white;text-decoration:none;font:700 .78rem var(--ui);letter-spacing:.05em}
+.vote-link.disabled{background:rgba(255,255,255,.07);color:#888;pointer-events:none;border:1px solid rgba(255,255,255,.08)}
+.vote-note{margin-top:18px;color:#817b7e;font-size:.78rem}
+@media(max-width:760px){.vote-grid{grid-template-columns:1fr}.vote-card{min-height:0}.vote-card p{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -1129,6 +1148,19 @@ body::after{width:520px;height:520px;right:-170px;top:160px;background:#3b0b12!i
       <div id="searchResults" class="search-results" hidden></div>
       <div id="popularRank" class="popular-rank" hidden></div>
     </div>
+  </section>
+
+
+  <section id="vote" class="vote-section">
+    <div class="vote-head">
+      <div><p class="vote-kicker">Support the network</p><h2>VOTE FOR TABAHIMC</h2><p>Support the server by voting on Minecraft server lists. Voting rewards and daily links will appear here.</p></div>
+    </div>
+    <div class="vote-grid">
+      <article class="vote-card"><span class="vote-number">VOTE SITE 01</span><h3>Minecraft Server List</h3><p>Daily vote link will be connected here.</p><a class="vote-link disabled" href="#" aria-disabled="true">LINK COMING SOON</a></article>
+      <article class="vote-card"><span class="vote-number">VOTE SITE 02</span><h3>Server Top List</h3><p>Daily vote link will be connected here.</p><a class="vote-link disabled" href="#" aria-disabled="true">LINK COMING SOON</a></article>
+      <article class="vote-card"><span class="vote-number">VOTE SITE 03</span><h3>Minecraft Servers</h3><p>Daily vote link will be connected here.</p><a class="vote-link disabled" href="#" aria-disabled="true">LINK COMING SOON</a></article>
+    </div>
+    <p class="vote-note">Vote rewards can be enabled after the voting website links and reward system are connected.</p>
   </section>
 
   <section id="join" class="join">
@@ -2164,7 +2196,15 @@ function setupGlassButtons(){
 }
 
 /* ---------- interaction polish ---------- */
-function setupScrollMotion(){
+
+function setupVoteNav(){
+  const nav=$("nav");
+  if(!nav||nav.querySelector('[data-t="vote"]')) return;
+  const a=document.createElement("a");
+  a.href="#vote";a.dataset.t="vote";a.textContent="VOTE";
+  nav.appendChild(a);
+}
+\nfunction setupScrollMotion(){
   if(reduceMotion) return;
   const groups=[".players-dashboard > *",".chat-card",".discord > *",".footer-inner",".live-stats .stat"];
   const els=[];
@@ -2412,7 +2452,7 @@ async function updateStatus(cfg){
     document.body.classList.add("nav-floating");
     document.documentElement.classList.add("nav-floating");
   }
-  fill(cfg); applyTheme(cfg); setupScrollMotion(); setupReveal(); setupScrollColour(); setupScrollSpy(); setupTilt(cfg);
+  fill(cfg); setupVoteNav(); applyTheme(cfg); setupScrollMotion(); setupReveal(); setupScrollColour(); setupScrollSpy(); setupTilt(cfg);
   if(cfg.animations!==false){ setupLightBackground(); }
   setupStoreSearch(cfg);
   updateStatus(cfg); updateDiscord(cfg); setupLiveChat(cfg);
