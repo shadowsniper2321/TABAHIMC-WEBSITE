@@ -2204,7 +2204,8 @@ function setupVoteNav(){
   a.href="#vote";a.dataset.t="vote";a.textContent="VOTE";
   nav.appendChild(a);
 }
-\nfunction setupScrollMotion(){
+
+function setupScrollMotion(){
   if(reduceMotion) return;
   const groups=[".players-dashboard > *",".chat-card",".discord > *",".footer-inner",".live-stats .stat"];
   const els=[];
