@@ -153,15 +153,15 @@
     {
       "name": "VIP",
       "price": {
-        "INR": 80,
-        "USD": 0.99
+        "INR": 99
       },
-      "colour": "#00E676",
-      "tagline": "Start your TABAHI MC journey.",
+      "colour": "#B8D8E8",
+      "tagline": "Start your TABAHI MC journey with exclusive VIP perks.",
       "perks": [
-        "VIP Chat Prefix",
-        "2 Extra Homes",
-        "VIP Discord Role"
+        "VIP Prefix",
+        "Access to VIP Kits",
+        "Extra Homes",
+        "And More..."
       ],
       "featured": false,
       "badge": "",
@@ -170,122 +170,120 @@
     {
       "name": "VIP+",
       "price": {
-        "INR": 150,
-        "USD": 1.99
+        "INR": 149
       },
       "colour": "#00BCD4",
-      "tagline": "More benefits and exclusive features.",
+      "tagline": "Upgrade your gameplay with VIP+ privileges.",
       "perks": [
-        "Everything in VIP+",
-        "5 Extra Homes",
-        "VIP+ Chat Prefix"
+        "VIP+ Prefix",
+        "Access to VIP+ Kits",
+        "More Homes",
+        "And More..."
       ],
       "featured": false,
       "badge": "",
       "category": "NORMAL RANKS"
     },
     {
-      "name": "ULTRA",
+      "name": "MVP",
       "price": {
-        "INR": 300,
-        "USD": 3.99
+        "INR": 199
       },
-      "colour": "#2979FF",
-      "tagline": "Unlock more exclusive privileges.",
+      "colour": "#76FF03",
+      "tagline": "Unlock exclusive MVP rewards and benefits.",
       "perks": [
-        "Everything in ULTRA",
-        "ULTRA Prefix",
-        "Exclusive Commands"
+        "MVP Prefix",
+        "Exclusive Kits",
+        "More Homes",
+        "And More..."
       ],
       "featured": false,
       "badge": "",
       "category": "NORMAL RANKS"
     },
     {
-      "name": "AURA",
+      "name": "MVP+",
       "price": {
-        "INR": 500,
-        "USD": 5.99
+        "INR": 299
       },
-      "colour": "#9C27B0",
-      "tagline": "A premium TABAHI MC experience.",
+      "colour": "#FFD600",
+      "tagline": "Get more perks with the MVP+ rank.",
       "perks": [
-        "Everything in AURA",
-        "AURA Prefix",
-        "Exclusive Cosmetics"
+        "MVP+ Prefix",
+        "Exclusive Kits",
+        "More Homes",
+        "And More..."
+      ],
+      "featured": false,
+      "badge": "",
+      "category": "NORMAL RANKS"
+    },
+    {
+      "name": "MVP++",
+      "price": {
+        "INR": 399
+      },
+      "colour": "#D500F9",
+      "tagline": "Take your rank to the next level with MVP++.",
+      "perks": [
+        "MVP++ Prefix",
+        "Ultimate Kits",
+        "More Homes",
+        "And More..."
+      ],
+      "featured": false,
+      "badge": "",
+      "category": "NORMAL RANKS"
+    },
+    {
+      "name": "LEGEND",
+      "price": {
+        "INR": 599
+      },
+      "colour": "#FF1744",
+      "tagline": "Become a legend with premium server perks.",
+      "perks": [
+        "Legend Prefix",
+        "Premium Kits",
+        "Special Perks",
+        "And More..."
       ],
       "featured": true,
       "badge": "POPULAR",
-      "category": "NORMAL RANKS"
-    },
-    {
-      "name": "ELITE",
-      "price": {
-        "INR": 800,
-        "USD": 9.99
-      },
-      "colour": "#FF9100",
-      "tagline": "For elite players.",
-      "perks": [
-        "Everything in ELITE",
-        "ELITE Prefix",
-        "Exclusive Perks"
-      ],
-      "featured": false,
-      "badge": "",
       "category": "WITH OP RANKS"
     },
     {
       "name": "GOD",
       "price": {
-        "INR": 1099,
-        "USD": 13.99
+        "INR": 799
       },
-      "colour": "#FFD600",
-      "tagline": "Powerful exclusive rank.",
+      "colour": "#29B6F6",
+      "tagline": "Unlock powerful GOD rank privileges.",
       "perks": [
-        "Everything in GOD",
-        "GOD Prefix",
-        "Exclusive Benefits"
+        "God Prefix",
+        "God Kits",
+        "Ultimate Perks",
+        "And More..."
       ],
       "featured": false,
       "badge": "",
       "category": "WITH OP RANKS"
     },
     {
-      "name": "IMMORTAL",
+      "name": "CUSTOM",
       "price": {
-        "INR": 1200,
-        "USD": 14.99
+        "INR": 999
       },
-      "colour": "#E91E63",
-      "tagline": "Become an immortal legend.",
+      "colour": "#AB47BC",
+      "tagline": "Get a personalised rank made for you.",
       "perks": [
-        "Everything in IMMORTAL",
-        "IMMORTAL Prefix",
-        "Premium Benefits"
-      ],
-      "featured": false,
-      "badge": "",
-      "category": "WITH OP RANKS"
-    },
-    {
-      "name": "TABAHI",
-      "price": {
-        "INR": 1800,
-        "USD": 21.99
-      },
-      "colour": "#FF1744",
-      "tagline": "The ultimate TABAHI MC rank.",
-      "perks": [
-        "Everything in TABAHI",
-        "TABAHI Prefix",
-        "Ultimate Exclusive Perks"
+        "Custom Rank Name",
+        "Custom Prefix & Color",
+        "Special Permissions",
+        "And More..."
       ],
       "featured": true,
-      "badge": "ULTIMATE",
-      "special": true,
-      "icon": "⚔️",
+      "badge": "CUSTOM",
       "category": "WITH OP RANKS"
     }
   ]
